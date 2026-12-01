@@ -228,7 +228,7 @@ const actions = computed(() => {
     id: 'resume_direct',
     label: t('fab_cv'),
     icon: 'bi bi-file-earmark-arrow-down',
-    href: 'https://drive.google.com/file/d/1vJV1-Fg-yQBTy2pEQAf9TykozAsRmHnC/view?usp=sharing',
+    href: 'https://drive.google.com/drive/folders/1_heMFxBQC71JR5eUXhLy5rFaSFh6Izyj?usp=drive_link',
     external: true,
     action: handleItemClick,
   })
@@ -278,7 +278,7 @@ const actions = computed(() => {
         id: 'resume_developer',
         label: 'CV Developer',
         icon: 'bi bi-code-slash',
-        href: 'https://drive.google.com/file/d/1vJV1-Fg-yQBTy2pEQAf9TykozAsRmHnC/view?usp=sharing',
+        href: 'https://drive.google.com/drive/folders/1_heMFxBQC71JR5eUXhLy5rFaSFh6Izyj?usp=drive_link',
         external: true,
         bg: 'bg-blue-600 hover:bg-blue-500',
         border: 'border-blue-400/60',

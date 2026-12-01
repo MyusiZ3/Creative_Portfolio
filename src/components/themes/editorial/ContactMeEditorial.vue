@@ -129,7 +129,7 @@
 
           <div class="pt-2 flex flex-wrap items-center justify-center md:justify-start gap-4">
             <a
-              href="https://drive.google.com/file/d/1vJV1-Fg-yQBTy2pEQAf9TykozAsRmHnC/view?usp=sharing"
+              href="https://drive.google.com/drive/folders/1_heMFxBQC71JR5eUXhLy5rFaSFh6Izyj?usp=drive_link"
               target="_blank"
               rel="noopener noreferrer"
               class="flex items-center gap-2 px-6 py-2 rounded-full border border-gray-400 text-sm font-medium text-white hover:bg-white hover:text-black transition-all duration-300 group"
@@ -185,7 +185,7 @@
                 }}
               </a>
               <a
-                href="https://drive.google.com/file/d/1vJV1-Fg-yQBTy2pEQAf9TykozAsRmHnC/view?usp=sharing"
+                href="https://drive.google.com/drive/folders/1_heMFxBQC71JR5eUXhLy5rFaSFh6Izyj?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
                 @click="trackDownload('developer')"
