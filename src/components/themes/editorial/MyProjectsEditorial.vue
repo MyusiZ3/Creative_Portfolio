@@ -11,13 +11,6 @@
         :visible-once="{ opacity: 1, y: 0, transition: { duration: 600 } }"
         class="text-center mb-16 lg:mb-24"
       >
-        <div class="flex justify-center mb-3">
-          <span
-            class="inline-block text-violet-400 font-mono font-semibold text-xs uppercase tracking-[0.2em]"
-          >
-            {{ lang === 'ID' ? 'Karya' : 'Works' }}
-          </span>
-        </div>
         <h2
           class="text-3xl md:text-4xl lg:text-[48px] font-bold font-['Poppins'] text-white tracking-wider mb-4"
         >

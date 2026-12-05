@@ -99,19 +99,6 @@ function scrollToSection(sectionId) {
     />
 
     <div class="container mx-auto relative z-10 text-center">
-      <div
-        v-motion
-        :initial="{ opacity: 0, y: -10 }"
-        :visible-once="{ opacity: 1, y: 0, transition: { duration: 500 } }"
-        class="text-center mb-3"
-      >
-        <span
-          class="inline-block text-violet-400 font-mono font-semibold text-xs uppercase tracking-[0.2em]"
-        >
-          {{ t('skills_badge') }}
-        </span>
-      </div>
-
       <!-- Title -->
       <h2
         v-motion

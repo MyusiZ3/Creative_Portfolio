@@ -1,7 +1,7 @@
 <template>
   <section
     id="process"
-    class="bg-[#F8FAFC] pt-16 pb-16 lg:pt-24 lg:pb-36 xl:pb-48 px-6 lg:px-10 xl:px-12 2xl:px-20 relative overflow-hidden -mb-1"
+    class="bg-[#F8FAFC] pt-16 pb-20 lg:pt-28 lg:pb-36 xl:pb-44 px-6 lg:px-12 xl:px-24 relative overflow-x-clip -mb-1"
   >
     <img
       src="/images/accents/accent_3.webp"
@@ -11,7 +11,7 @@
       height="240"
       loading="lazy"
       decoding="async"
-      class="absolute top-0 right-0 w-24 md:w-40 lg:w-56 xl:w-180 pointer-events-none transform z-0"
+      class="absolute top-0 right-0 w-24 md:w-40 lg:w-56 xl:w-180 pointer-events-none z-0"
     />
     <img
       src="/images/accents/accent_3.webp"
@@ -24,99 +24,157 @@
       class="absolute -bottom-1 left-0 w-32 md:w-52 lg:w-72 xl:w-200 pointer-events-none transform rotate-180 z-0"
     />
 
-    <div class="container mx-auto relative z-10 max-w-387.5">
-      <!-- Section Header -->
-      <div class="max-w-3xl mb-12 lg:mb-16 text-left">
-        <h2
-          v-motion
-          :initial="{ opacity: 0, y: 30 }"
-          :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, delay: 100 } }"
-          class="text-4xl lg:text-[56px] font-bold font-['Poppins'] text-[#0f172a] leading-tight mb-5"
-        >
-          <template v-if="lang === 'ID'"> Alur Kerja &amp;<br />Proses Pengembangan </template>
-          <template v-else> Engineering &amp;<br />Design Workflow </template>
-        </h2>
+    <div class="container mx-auto relative z-10 max-w-6xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <!-- Sticky Left Editorial Column -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 text-left">
+          <h2
+            v-motion
+            :initial="{ opacity: 0, y: 24 }"
+            :visible-once="{ opacity: 1, y: 0, transition: { duration: 650 } }"
+            class="text-4xl lg:text-5xl font-bold font-['Poppins'] text-[#0f172a] leading-[1.12] tracking-tight mb-5"
+          >
+            <template v-if="lang === 'ID'">Alur Kerja &amp;<br />Proses Pengembangan</template>
+            <template v-else>Engineering &amp;<br />Design Workflow</template>
+          </h2>
 
-        <p
-          v-motion
-          :initial="{ opacity: 0, y: 30 }"
-          :visible-once="{ opacity: 1, y: 0, transition: { duration: 700, delay: 200 } }"
-          class="text-[#334155] font-['Roboto'] text-sm lg:text-[16px] leading-relaxed max-w-2xl"
-        >
-          {{
-            lang === 'ID'
-              ? 'Alur kerja terstruktur yang menggabungkan analisis kebutuhan sistem, pembuatan prototipe interaktif di Figma, pengembangan kode modular, hingga pengujian kualitas terukur sebelum rilis produksi.'
-              : 'A structured workflow combining requirement analysis, interactive Figma prototyping, modular full-stack development, and systematic quality assurance before production release.'
-          }}
-        </p>
-      </div>
+          <p
+            v-motion
+            :initial="{ opacity: 0, y: 20 }"
+            :visible-once="{ opacity: 1, y: 0, transition: { duration: 650, delay: 120 } }"
+            class="text-slate-600 font-['Roboto'] text-sm lg:text-base leading-relaxed max-w-md mb-8 lg:mb-10"
+          >
+            {{
+              lang === 'ID'
+                ? 'Cara saya mengubah kebutuhan sistem menjadi produk yang teruji, mulai dari perancangan arsitektur, prototipe di Figma, implementasi kode, hingga pengujian sebelum rilis.'
+                : 'How I turn system requirements into shipped software, moving from architecture and Figma prototypes through modular builds to pre-release testing.'
+            }}
+          </p>
 
-      <ol class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-7 relative z-10 list-none p-0 m-0">
-        <li
-          v-for="(stage, idx) in stages"
-          :key="stage.id"
-          v-motion
-          :initial="{ opacity: 0, y: 30 }"
-          :visible-once="{
-            opacity: 1,
-            y: 0,
-            transition: { duration: 550, delay: 90 * (idx + 1) },
-          }"
-          class="group relative bg-white border border-slate-200/90 hover:border-violet-500/40 border-t-2 border-t-[#0f172a] hover:border-t-violet-600 p-7 lg:p-8 flex flex-col justify-between shadow-[0_4px_20px_rgba(15,23,42,0.04)] hover:shadow-[0_16px_36px_rgba(15,23,42,0.08)] transition-all duration-300 hover:-translate-y-1 text-left"
-        >
-          <!-- Top Content -->
-          <div>
-            <!-- Index & Domain Tag (High Contrast, Non-Redundant) -->
-            <div class="flex items-center justify-between gap-2 mb-5 pb-4 border-b border-slate-200/80">
+          <!-- Interactive Phase Index (Desktop / Tablet) -->
+          <nav
+            :aria-label="lang === 'ID' ? 'Tahapan alur kerja' : 'Workflow stages'"
+            class="hidden lg:flex flex-col gap-1 border-l border-slate-300/90 pl-5"
+          >
+            <button
+              v-for="(stage, idx) in stages"
+              :key="'nav-' + stage.id"
+              type="button"
+              @click="focusStage(idx)"
+              class="group text-left py-2 -ml-5 pl-5 border-l-2 transition-all duration-200 flex items-baseline gap-3"
+              :class="
+                activeStage === idx
+                  ? 'border-violet-600 text-[#0f172a]'
+                  : 'border-transparent text-slate-600 hover:text-[#0f172a] hover:border-slate-400'
+              "
+            >
               <span
-                class="text-2xl lg:text-3xl font-bold font-mono text-[#0f172a] group-hover:text-violet-600 transition-colors"
+                class="font-mono text-xs transition-colors"
+                :class="activeStage === idx ? 'text-violet-600 font-bold' : 'text-slate-500'"
               >
                 0{{ idx + 1 }}
               </span>
               <span
-                class="text-[11px] font-mono font-semibold tracking-wider uppercase text-[#475569] bg-slate-100 group-hover:bg-violet-50 group-hover:text-violet-700 px-2.5 py-1 rounded-xs transition-colors"
+                class="font-['Poppins'] text-sm transition-colors"
+                :class="activeStage === idx ? 'font-semibold text-[#0f172a]' : 'font-normal'"
               >
-                {{ lang === 'ID' ? stage.domainID : stage.domainEN }}
+                {{ lang === 'ID' ? stage.titleID : stage.titleEN }}
               </span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Right Open Editorial Sequence (No Boxed Cards) -->
+        <ol class="lg:col-span-7 list-none p-0 m-0 divide-y divide-slate-200/90 border-y border-slate-200/90">
+          <li
+            v-for="(stage, idx) in stages"
+            :key="stage.id"
+            :id="'stage-' + stage.id"
+            v-motion
+            :initial="{ opacity: 0, y: 24 }"
+            :visible-once="{
+              opacity: 1,
+              y: 0,
+              transition: { duration: 550, delay: idx * 70 },
+            }"
+            @mouseenter="activeStage = idx"
+            @focusin="activeStage = idx"
+            class="group py-8 lg:py-10 transition-colors duration-200 text-left"
+          >
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 items-start">
+              <!-- Editorial Phase Number -->
+              <div class="sm:col-span-2 flex sm:flex-col items-baseline gap-3">
+                <span
+                  class="font-['Poppins'] text-3xl lg:text-4xl font-light tracking-tight leading-none transition-colors duration-200"
+                  :class="
+                    activeStage === idx
+                      ? 'text-violet-600'
+                      : 'text-slate-500 group-hover:text-violet-600'
+                  "
+                >
+                  0{{ idx + 1 }}
+                </span>
+                <span
+                  class="sm:hidden text-xs font-mono text-slate-600"
+                >
+                  / {{ lang === 'ID' ? stage.domainID : stage.domainEN }}
+                </span>
+              </div>
+
+              <!-- Stage Narrative & Deliverables -->
+              <div class="sm:col-span-10">
+                <p class="hidden sm:block text-xs font-mono text-slate-600 mb-1.5">
+                  {{ lang === 'ID' ? stage.domainID : stage.domainEN }}
+                </p>
+
+                <h3
+                  class="text-xl lg:text-2xl font-semibold font-['Poppins'] text-[#0f172a] leading-snug mb-3 transition-colors duration-200 group-hover:text-violet-700"
+                >
+                  {{ lang === 'ID' ? stage.titleID : stage.titleEN }}
+                </h3>
+
+                <p class="text-sm lg:text-[15px] text-slate-600 font-['Roboto'] leading-relaxed mb-4">
+                  {{ lang === 'ID' ? stage.descID : stage.descEN }}
+                </p>
+
+                <!-- Inline Output Metadata (No Repetitive Bullet Boxes) -->
+                <p class="text-xs lg:text-[13px] text-slate-700 font-['Roboto'] leading-relaxed">
+                  <template
+                    v-for="(item, iIdx) in lang === 'ID' ? stage.outputsID : stage.outputsEN"
+                    :key="iIdx"
+                  >
+                    <span>{{ item }}</span>
+                    <span
+                      v-if="iIdx < (lang === 'ID' ? stage.outputsID.length : stage.outputsEN.length) - 1"
+                      class="mx-2 text-violet-600 select-none"
+                      aria-hidden="true"
+                      >&middot;</span
+                    >
+                  </template>
+                </p>
+              </div>
             </div>
-
-            <!-- Title -->
-            <h3 class="text-lg lg:text-xl font-bold font-['Poppins'] text-[#0f172a] mb-3 leading-snug">
-              {{ lang === 'ID' ? stage.titleID : stage.titleEN }}
-            </h3>
-
-            <!-- Description -->
-            <p class="text-[13.5px] text-[#334155] font-['Roboto'] leading-relaxed mb-6">
-              {{ lang === 'ID' ? stage.descID : stage.descEN }}
-            </p>
-          </div>
-
-          <!-- Bottom: Key Deliverables -->
-          <div class="pt-5 border-t border-slate-200/80">
-            <h4 class="text-[11px] font-bold font-mono uppercase tracking-wider text-[#475569] mb-3">
-              {{ lang === 'ID' ? 'Fokus & Hasil Utama' : 'Deliverables & Focus' }}
-            </h4>
-            <ul class="space-y-2">
-              <li
-                v-for="(item, iIdx) in lang === 'ID' ? stage.outputsID : stage.outputsEN"
-                :key="iIdx"
-                class="text-[13px] text-[#1e293b] font-['Roboto'] flex items-start gap-2"
-              >
-                <span class="text-violet-600 select-none font-bold mt-0.5">•</span>
-                <span class="leading-snug">{{ item }}</span>
-              </li>
-            </ul>
-          </div>
-        </li>
-      </ol>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import { useLanguage } from '@/composables/useLanguage'
 
 const { lang } = useLanguage()
+const activeStage = ref(0)
+
+const focusStage = (idx) => {
+  activeStage.value = idx
+  const target = document.getElementById(`stage-${stages[idx].id}`)
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' })
+  }
+}
 
 const stages = [
   {
@@ -130,35 +188,35 @@ const stages = [
     descID:
       'Merumuskan spesifikasi kebutuhan fungsional, memetakan alur interaksi pengguna, serta merancang struktur skema basis data (PostgreSQL, Firestore) sebelum masuk ke tahap produksi.',
     outputsEN: [
-      'System & Requirement Specification',
-      'User Flow & Architecture Diagram',
-      'Database Schema & Sprint Backlog',
+      'Requirement specification',
+      'User flow & architecture diagram',
+      'Database schema & sprint backlog',
     ],
     outputsID: [
-      'Spesifikasi Kebutuhan & Ruang Lingkup',
-      'Pemetaan Alur & Arsitektur Sistem',
-      'Skema Basis Data & Rencana Sprint',
+      'Spesifikasi kebutuhan & ruang lingkup',
+      'Pemetaan alur & arsitektur sistem',
+      'Skema basis data & rencana sprint',
     ],
   },
   {
     id: 'design-prototyping',
-    domainEN: 'UI/UX & Assets',
+    domainEN: 'UI/UX & Visual Assets',
     domainID: 'UI/UX & Aset Visual',
     titleEN: 'Design & Interactive Prototyping',
     titleID: 'Desain & Prototipe Interaktif',
     descEN:
-      'Translating system flows into responsive layouts, reusable component tokens, custom 2D/3D visual assets, and interactive high-fidelity Figma prototypes.',
+      'Translating system flows into responsive layouts, reusable interface tokens, custom 2D/3D visual assets, and interactive high-fidelity Figma prototypes.',
     descID:
-      'Menerjemahkan alur sistem ke tata letak responsif, komponen desain yang konsisten, aset visual 2D/3D kustom, serta prototipe interaktif high-fidelity di Figma.',
+      'Menerjemahkan alur sistem ke tata letak responsif, komponen antarmuka yang konsisten, aset visual 2D/3D kustom, serta prototipe interaktif high-fidelity di Figma.',
     outputsEN: [
-      'Wireframes & Design System Tokens',
-      'High-Fidelity Figma Prototypes',
-      'Production-Ready 2D/3D & UI Assets',
+      'Wireframes & UI tokens',
+      'Interactive Figma prototypes',
+      '2D/3D & interface assets',
     ],
     outputsID: [
-      'Wireframe & Sistem Desain Komponen',
-      'Prototipe Interaktif High-Fidelity',
-      'Aset Visual 2D/3D & Antarmuka Siap Pakai',
+      'Wireframe & komponen antarmuka',
+      'Prototipe interaktif Figma',
+      'Aset visual 2D/3D siap pakai',
     ],
   },
   {
@@ -172,38 +230,36 @@ const stages = [
     descID:
       'Membangun aplikasi secara modular menggunakan Vue.js, Vite, Flutter, dan Unity (C#), lengkap dengan integrasi layanan backend cloud (Supabase, Firebase) maupun sensor IoT.',
     outputsEN: [
-      'Web, Mobile & 3D/AR Application Code',
-      'Cloud Backend, Auth & RLS Integration',
-      'Iterative Milestone Builds & Reviews',
+      'Web, mobile & 3D/AR builds',
+      'Cloud auth, API & RLS integration',
+      'Iterative milestone reviews',
     ],
     outputsID: [
-      'Kode Aplikasi Web, Mobile & 3D/AR',
-      'Integrasi Cloud Backend, Auth & RLS',
-      'Evaluasi Build Bertahap per Milestone',
+      'Kode web, mobile & 3D/AR',
+      'Integrasi auth, API & RLS cloud',
+      'Evaluasi build per milestone',
     ],
   },
   {
     id: 'testing-delivery',
-    domainEN: 'QA & Deployment',
+    domainEN: 'QA & Release',
     domainID: 'Pengujian & Rilis',
     titleEN: 'Validation & Production Release',
     titleID: 'Pengujian Kualitas & Rilis',
     descEN:
-      'Validating functional reliability through scenario-based Black-Box testing, measuring user experience via System Usability Scale (SUS) evaluations, and optimizing builds for release.',
+      'Validating functional reliability through scenario-based Black-Box testing, measuring user experience via System Usability Scale (SUS), and optimizing builds for release.',
     descID:
-      'Memvalidasi keandalan fungsi melalui pengujian Black-Box berbasis skenario, mengukur kenyamanan pengguna dengan evaluasi System Usability Scale (SUS), serta mengoptimasi performa sebelum rilis.',
+      'Memvalidasi keandalan fungsi melalui pengujian Black-Box berbasis skenario, mengukur kenyamanan pengguna dengan System Usability Scale (SUS), serta mengoptimasi performa sebelum rilis.',
     outputsEN: [
-      'Scenario-Based Black-Box Testing',
-      'Usability Evaluation (SUS) & Profiling',
-      'Cross-Device Optimization & Release',
+      'Scenario-based Black-Box testing',
+      'Usability evaluation (SUS)',
+      'Cross-device optimization & deployment',
     ],
     outputsID: [
-      'Pengujian Fungsional Black-Box',
-      'Evaluasi Usability (SUS) & Optimasi',
-      'Deployment & Rilis Siap Produksi',
+      'Pengujian fungsional Black-Box',
+      'Evaluasi usability (SUS)',
+      'Optimasi lintas perangkat & rilis',
     ],
   },
 ]
 </script>
-
-<style scoped></style>

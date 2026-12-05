@@ -32,61 +32,67 @@
         <div class="h-px w-full bg-slate-200 mt-8"></div>
       </div>
 
-      <!-- Achievements Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mt-10 mb-12">
+      <!-- Frameless Editorial Gallery Grid -->
+      <div
+        class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14 md:gap-x-12 lg:gap-x-14 xl:gap-x-16 lg:gap-y-16 mt-12 mb-12"
+      >
         <article
           v-for="(item, index) in achievements"
           :key="index"
-          tabindex="0"
-          role="button"
-          :aria-label="`${item.title} (${item.year})`"
           v-motion
-          :initial="{ opacity: 0, y: 30 }"
+          :initial="{ opacity: 0, y: 24 }"
           :visible-once="{
             opacity: 1,
             y: 0,
-            transition: { duration: 600, delay: index * 90 },
+            transition: { duration: 550, delay: index * 70 },
           }"
-          class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 hover:border-slate-400 transition-colors duration-200 flex flex-col justify-between group cursor-pointer text-left h-full"
-          @click="openImageModal(item)"
-          @keydown.enter.prevent="openImageModal(item)"
-          @keydown.space.prevent="openImageModal(item)"
+          class="flex flex-col justify-between text-left h-full group pb-6 border-b border-slate-200/70"
         >
           <div>
-            <!-- Certificate Thumbnail (Unobstructed, No Floating Badges) -->
-            <div
-              class="relative w-full aspect-4/3 rounded-lg overflow-hidden mb-4 bg-slate-100 border border-slate-200/60"
+            <!-- Frameless Certificate Print Thumbnail -->
+            <button
+              type="button"
+              @click="openImageModal(item)"
+              :aria-label="
+                lang === 'ID'
+                  ? `Perbesar sertifikat: ${item.title}`
+                  : `Preview certificate: ${item.title}`
+              "
+              class="block w-full aspect-4/3 rounded-md overflow-hidden mb-5 bg-slate-100 border border-slate-200/80 group-hover:border-slate-300 transition-colors"
             >
               <ProjectImage
                 :src="getCardImage(item)"
                 :alt="item.title"
-                cssClass="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                cssClass="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025]"
               />
-            </div>
+            </button>
 
             <!-- Title -->
-            <h3
-              class="text-[#0f172a] font-['Poppins'] font-bold text-base lg:text-[17px] leading-snug mb-1.5 group-hover:text-violet-600 transition-colors"
-            >
-              {{ item.title }}
+            <h3 class="mb-2.5">
+              <button
+                type="button"
+                @click="openImageModal(item)"
+                class="text-left text-[#0f172a] font-['Poppins'] font-semibold text-base lg:text-[18px] leading-snug group-hover:text-violet-700 transition-colors"
+              >
+                {{ item.title }}
+              </button>
             </h3>
 
             <!-- Concise Description -->
-            <p class="text-slate-600 font-['Roboto'] text-xs lg:text-[13px] leading-relaxed">
+            <p class="text-slate-600 font-['Roboto'] text-xs lg:text-sm leading-relaxed">
               {{ item.description }}
             </p>
           </div>
 
-          <div class="pt-3.5 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+          <!-- Year & Minimal Document Link -->
+          <div class="pt-5 mt-2 flex items-center justify-between text-xs">
             <span class="font-mono text-slate-600">{{ item.year }}</span>
-
             <a
               v-if="item.pdfUrl"
               :href="item.pdfUrl"
               target="_blank"
               rel="noopener noreferrer"
-              @click.stop
-              class="inline-flex items-center gap-1 py-1 font-['Poppins'] font-medium text-slate-700 hover:text-violet-700 transition-colors"
+              class="inline-flex items-center gap-1 py-1 font-['Poppins'] font-medium text-slate-700 hover:text-violet-700 underline-offset-4 hover:underline transition-colors"
             >
               <span>{{ lang === 'ID' ? 'Lihat Dokumen' : 'View Document' }}</span>
               <i class="bi bi-arrow-up-right text-[10px]" aria-hidden="true"></i>

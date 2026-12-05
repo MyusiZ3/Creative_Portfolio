@@ -38,23 +38,7 @@
             }"
             class="text-white text-xs sm:text-base xl:text-[16px] max-w-full sm:max-w-md md:max-w-lg lg:max-w-xl xl:w-140 xl:ml-2 text-left sm:text-justify font-['Roboto'] leading-relaxed"
           >
-            <span class="hidden sm:inline">{{ t('hero_desc') }}</span>
-            <span class="sm:hidden">
-              {{ isShowMore ? t('hero_desc') : t('hero_desc').slice(0, 85) + '...' }}
-            </span>
-            <button
-              type="button"
-              @click="isShowMore = !isShowMore"
-              :aria-expanded="isShowMore"
-              class="sm:hidden inline-flex items-center gap-1 ml-1.5 py-2 px-1 text-xs font-semibold text-violet-300 underline hover:text-violet-200 transition pointer-events-auto"
-            >
-              <span>{{ isShowMore ? t('show_less') : t('show_more') }}</span>
-              <i
-                :class="isShowMore ? 'bi bi-chevron-up' : 'bi bi-chevron-down'"
-                class="text-[10px]"
-                aria-hidden="true"
-              ></i>
-            </button>
+            {{ t('hero_desc') }}
           </p>
           <div
             v-motion
@@ -564,12 +548,11 @@
 </template>
 
 <script setup>
-import { ref, reactive } from 'vue'
+import { reactive } from 'vue'
 import Typewriter from 'vue-typewriter-effect'
 import { useLanguage } from '@/composables/useLanguage'
 
 const { t, lang } = useLanguage()
-const isShowMore = ref(false)
 
 // Manual offset and scale adjustments for the hero portrait (hero_me.webp)
 const heroImgConfig = reactive({
