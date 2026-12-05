@@ -42,11 +42,11 @@
             {{ item.label }}
           </span>
 
-          <!-- Action Circle -->
           <a
             :href="item.href"
             :target="item.external ? '_blank' : undefined"
             :rel="item.external ? 'noopener noreferrer' : undefined"
+            :tabindex="isOpen ? 0 : -1"
             @click="item.action ? item.action($event) : handleItemClick()"
             :aria-label="item.label"
             class="fab-circle w-12 h-12 flex items-center justify-center transition-all duration-200 hover:scale-110 active:scale-95"
@@ -78,9 +78,10 @@
         :style="p.style"
       ></div>
 
-      <!-- Main Button -->
       <button
+        type="button"
         @click="handleToggle"
+        :aria-expanded="isOpen"
         :aria-label="isOpen ? 'Close action menu' : 'Open quick action menu'"
         class="fab-main group absolute inset-0 flex items-center justify-center transition-all duration-300 active:scale-90 shadow-lg pointer-events-auto"
         :class="[
@@ -88,13 +89,12 @@
           currentTheme === 'pixel' ? 'rounded-none' : 'rounded-full',
         ]"
       >
-        <!-- Background element -->
         <span
           class="fab-bg absolute inset-0 transition-colors duration-300"
           :class="
             currentTheme === 'pixel'
               ? 'bg-[#00ff66] text-black border-2 border-black shadow-[3px_3px_0px_#000] hover:bg-[#33ff88] rounded-none'
-              : 'bg-violet-500 rounded-full group-hover:bg-violet-400 border border-violet-400/30'
+              : 'bg-violet-600 rounded-full group-hover:bg-violet-500 border border-violet-400/30'
           "
         ></span>
 
@@ -136,11 +136,11 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useLanguage } from '@/composables/useLanguage'
 import { useTheme } from '@/composables/useTheme'
 
-const { t, lang } = useLanguage()
+const { t } = useLanguage()
 const { currentTheme } = useTheme()
 
 const isOpen = ref(false)
@@ -149,13 +149,19 @@ const particles = ref([])
 let pid = 0
 
 const spawnParticles = () => {
+  if (
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return
+  }
   const newGroup = []
-  const numParticles = 6 + Math.floor(Math.random() * 4) // 6 to 9 particles
+  const numParticles = 6 + Math.floor(Math.random() * 4)
 
   for (let i = 0; i < numParticles; i++) {
     const angle = (Math.PI * 2 * i) / numParticles + Math.random() * 0.5
-    const dist = 35 + Math.random() * 25 // How far they shoot out
-    const size = 6 + Math.random() * 8 // Particle size
+    const dist = 35 + Math.random() * 25
+    const size = 6 + Math.random() * 8
 
     newGroup.push({
       id: pid++,
@@ -172,7 +178,6 @@ const spawnParticles = () => {
 
   particles.value.push(...newGroup)
 
-  // Trigger animation next frame
   setTimeout(() => {
     newGroup.forEach((p) => {
       p.style.transition = 'all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275)'
@@ -181,11 +186,24 @@ const spawnParticles = () => {
     })
   }, 20)
 
-  // Clean up
   setTimeout(() => {
     particles.value = particles.value.filter((p) => !newGroup.includes(p))
   }, 700)
 }
+
+const handleKeydown = (e) => {
+  if (e.key === 'Escape' && isOpen.value) {
+    close()
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleKeydown)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+})
 
 const handleToggle = () => {
   isOpen.value = !isOpen.value
@@ -194,12 +212,10 @@ const handleToggle = () => {
 
 const close = () => {
   isOpen.value = false
-  showCVSub.value = false
 }
 
 const handleItemClick = () => {
   isOpen.value = false
-  showCVSub.value = false
 }
 
 const scrollToTop = (e) => {
@@ -208,10 +224,7 @@ const scrollToTop = (e) => {
   window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-const showCVSub = ref(false)
-
 const actions = computed(() => {
-  const isId = lang.value === 'ID'
   const allActions = [
     {
       id: 'top',
@@ -223,7 +236,6 @@ const actions = computed(() => {
     },
   ]
 
-  // Direct Download CV Button (points to Developer CV on Google Drive)
   allActions.push({
     id: 'resume_direct',
     label: t('fab_cv'),
@@ -342,39 +354,6 @@ const actions = computed(() => {
     0 0 30px rgba(124, 58, 237, 0.2);
 }
 
-/* === Liquid Blob Idle Animation === */
-.idle-blob .fab-bg {
-  animation: liquid-blob 6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-}
-
-@keyframes liquid-blob {
-  0% {
-    border-radius: 50%;
-    transform: scale(1);
-  }
-  10% {
-    border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
-    transform: scale(1.12) rotate(5deg);
-  }
-  15% {
-    border-radius: 60% 40% 30% 70% / 50% 60% 40% 40%;
-    transform: scale(1.15) rotate(-5deg);
-  }
-  22% {
-    border-radius: 45% 55% 60% 40% / 55% 45% 50% 50%;
-    transform: scale(1.08) rotate(3deg);
-  }
-  28% {
-    border-radius: 50%;
-    transform: scale(1) rotate(0deg);
-  }
-  100% {
-    border-radius: 50%;
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-/* === Action circles subtle glow on hover === */
 .fab-circle {
   backdrop-filter: blur(8px);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);

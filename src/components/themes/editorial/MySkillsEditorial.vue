@@ -77,28 +77,36 @@ function scrollToSection(sectionId) {
 <template>
   <!-- My Skills Section -->
   <section id="skills" class="bg-[#171717] py-20 px-6 md:px-16 lg:px-40 relative overflow-hidden">
-    <!-- Decorative Side Tabs -->
     <img
       src="/images/accents/accent_5.webp"
-      alt="Decorative Side Tab"
+      alt=""
+      aria-hidden="true"
+      width="80"
+      height="240"
+      loading="lazy"
+      decoding="async"
       class="absolute left-0 top-1/2 -translate-y-1/2 w-12 lg:w-20 pointer-events-none"
     />
     <img
       src="/images/accents/accent_5.webp"
-      alt="Decorative Side Tab"
+      alt=""
+      aria-hidden="true"
+      width="80"
+      height="240"
+      loading="lazy"
+      decoding="async"
       class="absolute right-0 top-1/2 -translate-y-1/2 w-12 lg:w-20 pointer-events-none transform rotate-180"
     />
 
     <div class="container mx-auto relative z-10 text-center">
-      <!-- Badge -->
       <div
         v-motion
-        :initial="{ opacity: 0, scale: 0.85, y: -10 }"
-        :visible-once="{ opacity: 1, scale: 1, y: 0, transition: { duration: 500 } }"
-        class="text-center"
+        :initial="{ opacity: 0, y: -10 }"
+        :visible-once="{ opacity: 1, y: 0, transition: { duration: 500 } }"
+        class="text-center mb-3"
       >
         <span
-          class="inline-block bg-[#8B5CF6] text-white font-['Poppins'] font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-2 rounded-full mb-4 shadow-lg shadow-violet-500/20"
+          class="inline-block text-violet-400 font-mono font-semibold text-xs uppercase tracking-[0.2em]"
         >
           {{ t('skills_badge') }}
         </span>
@@ -155,6 +163,7 @@ function scrollToSection(sectionId) {
           <div
             v-for="tool in row1Tools"
             :key="tool.name"
+            tabindex="0"
             v-motion
             :initial="{ opacity: 0, scale: 0.5, y: 20 }"
             :visible-once="{
@@ -169,33 +178,34 @@ function scrollToSection(sectionId) {
                 damping: 15,
               },
             }"
-            class="group relative w-[12.5vw] h-[12.5vw] max-w-16 max-h-16 min-w-10 min-h-10 sm:w-16 sm:h-16 lg:w-24 lg:h-24 bg-[#1D1D1D] border border-white/5 hover:border-violet-500/40 rounded-lg sm:rounded-xl lg:rounded-2xl flex items-center justify-center hover:scale-110 transition-all shadow-xl p-2 sm:p-3"
+            class="group relative w-[12.5vw] h-[12.5vw] max-w-16 max-h-16 min-w-11 min-h-11 sm:w-16 sm:h-16 lg:w-24 lg:h-24 bg-[#1D1D1D] border border-white/10 hover:border-violet-400/50 focus-visible:border-violet-400 rounded-lg sm:rounded-xl lg:rounded-2xl flex items-center justify-center hover:scale-110 transition-all shadow-xl p-2 sm:p-3"
           >
             <img
               :src="tool.icon"
               :alt="tool.name"
+              width="52"
+              height="52"
               loading="lazy"
               decoding="async"
               class="w-6 sm:w-10 lg:w-13 h-6 sm:h-10 lg:h-13 object-contain"
               :class="tool.invert ? 'brightness-0 invert' : ''"
             />
-            <!-- Tooltip on hover -->
             <div
-              class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 transition-all duration-150 py-1 px-2.5 rounded-lg bg-zinc-900/95 border border-white/15 text-[11px] font-['Poppins'] font-medium text-zinc-100 whitespace-nowrap z-50 shadow-xl backdrop-blur-sm"
+              class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 -translate-y-1 group-hover:translate-y-0 group-focus-within:translate-y-0 transition-all duration-150 py-1 px-2.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] font-['Poppins'] font-medium text-zinc-100 whitespace-nowrap z-50 shadow-xl"
             >
               {{ tool.name }}
               <div
-                class="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-4 border-transparent border-t-zinc-900/95"
+                class="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-4 border-transparent border-t-zinc-900"
               ></div>
             </div>
           </div>
         </div>
 
-        <!-- Row 2: AI & Design Tooling (5 items) -->
         <div class="flex flex-nowrap justify-center gap-2 sm:gap-4 lg:gap-6">
           <div
             v-for="tool in row2Tools"
             :key="tool.name"
+            tabindex="0"
             v-motion
             :initial="{ opacity: 0, scale: 0.5, y: 20 }"
             :visible-once="{
@@ -210,23 +220,24 @@ function scrollToSection(sectionId) {
                 damping: 15,
               },
             }"
-            class="group relative w-[12.5vw] h-[12.5vw] max-w-16 max-h-16 min-w-10 min-h-10 sm:w-16 sm:h-16 lg:w-24 lg:h-24 bg-[#1D1D1D] border border-white/5 hover:border-violet-500/40 rounded-lg sm:rounded-xl lg:rounded-2xl flex items-center justify-center hover:scale-110 transition-all shadow-xl p-2 sm:p-3"
+            class="group relative w-[12.5vw] h-[12.5vw] max-w-16 max-h-16 min-w-11 min-h-11 sm:w-16 sm:h-16 lg:w-24 lg:h-24 bg-[#1D1D1D] border border-white/10 hover:border-violet-400/50 focus-visible:border-violet-400 rounded-lg sm:rounded-xl lg:rounded-2xl flex items-center justify-center hover:scale-110 transition-all shadow-xl p-2 sm:p-3"
           >
             <img
               :src="tool.icon"
               :alt="tool.name"
+              width="52"
+              height="52"
               loading="lazy"
               decoding="async"
               class="w-6 sm:w-10 lg:w-13 h-6 sm:h-10 lg:h-13 object-contain"
               :class="tool.invert ? 'brightness-0 invert' : ''"
             />
-            <!-- Tooltip on hover -->
             <div
-              class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 -translate-y-1 group-hover:translate-y-0 transition-all duration-150 py-1 px-2.5 rounded-lg bg-zinc-900/95 border border-white/15 text-[11px] font-['Poppins'] font-medium text-zinc-100 whitespace-nowrap z-50 shadow-xl backdrop-blur-sm"
+              class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 -translate-y-1 group-hover:translate-y-0 group-focus-within:translate-y-0 transition-all duration-150 py-1 px-2.5 rounded-lg bg-zinc-900 border border-white/15 text-[11px] font-['Poppins'] font-medium text-zinc-100 whitespace-nowrap z-50 shadow-xl"
             >
               {{ tool.name }}
               <div
-                class="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-4 border-transparent border-t-zinc-900/95"
+                class="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-4 border-transparent border-t-zinc-900"
               ></div>
             </div>
           </div>
@@ -277,10 +288,10 @@ function scrollToSection(sectionId) {
           y: 0,
           transition: { duration: 500, delay: 500, ease: 'easeOut' },
         }"
-        class="inline-flex items-center justify-center p-2 pb-4 text-zinc-400 hover:text-white hover:translate-y-1 transition-all cursor-pointer"
+        class="inline-flex items-center justify-center min-w-11 min-h-11 p-2 text-zinc-400 hover:text-white hover:translate-y-1 transition-all"
         :aria-label="lang === 'ID' ? 'Gulir ke bagian Proses' : 'Scroll to Process section'"
       >
-        <i class="bi bi-caret-down-fill text-2xl"></i>
+        <i class="bi bi-caret-down-fill text-2xl" aria-hidden="true"></i>
       </button>
     </div>
   </section>

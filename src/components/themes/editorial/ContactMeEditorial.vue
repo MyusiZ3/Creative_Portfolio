@@ -1,5 +1,5 @@
 <template>
-  <section
+  <footer
     id="contact"
     class="bg-[#171717] py-16 lg:py-24 pl-6 md:pl-10 lg:pl-16 xl:pl-24 pr-6 md:pr-10 lg:pr-16 xl:pr-24 relative overflow-hidden"
   >
@@ -27,21 +27,25 @@
                 <a
                   href="https://wa.me/6289646347327"
                   target="_blank"
+                  rel="noopener noreferrer"
                   class="inline-block text-white text-lg font-bold font-['Roboto'] hover:text-[#A754FF] hover:underline transition-colors duration-300"
                 >
                   (+62) 896 4634 7327
                 </a>
                 <button
+                  type="button"
                   @click="copyToClipboard('089646347327', 'phone')"
                   aria-label="Copy phone number"
-                  class="p-1.5 rounded-lg bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 opacity-100 md:opacity-0 group-hover/item:opacity-100 transition-all flex items-center gap-1.5"
+                  class="min-w-9 min-h-9 px-2 rounded-lg bg-white/5 text-zinc-300 hover:text-white hover:bg-white/10 opacity-100 md:opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 transition-all flex items-center justify-center gap-1.5"
                 >
                   <i
                     class="bi"
                     :class="copyStatus.phone ? 'bi-check-lg text-green-400' : 'bi-copy'"
+                    aria-hidden="true"
                   ></i>
                   <span
                     v-if="copyStatus.phone"
+                    role="status"
                     class="text-[10px] font-bold text-green-400 uppercase tracking-tighter"
                     >Copied</span
                   >
@@ -59,16 +63,19 @@
                   muhamadsidik.work.id@gmail.com
                 </a>
                 <button
+                  type="button"
                   @click="copyToClipboard('muhamadsidik.work.id@gmail.com', 'email')"
                   aria-label="Copy email address"
-                  class="p-1.5 rounded-lg bg-white/5 text-gray-400 hover:text-white hover:bg-white/10 opacity-100 md:opacity-0 group-hover/item:opacity-100 transition-all flex items-center gap-1.5"
+                  class="min-w-9 min-h-9 px-2 rounded-lg bg-white/5 text-zinc-300 hover:text-white hover:bg-white/10 opacity-100 md:opacity-0 group-hover/item:opacity-100 focus-visible:opacity-100 transition-all flex items-center justify-center gap-1.5"
                 >
                   <i
                     class="bi"
                     :class="copyStatus.email ? 'bi-check-lg text-green-400' : 'bi-copy'"
+                    aria-hidden="true"
                   ></i>
                   <span
                     v-if="copyStatus.email"
+                    role="status"
                     class="text-[10px] font-bold text-green-400 uppercase tracking-tighter"
                     >Copied</span
                   >
@@ -90,37 +97,41 @@
               <a
                 href="https://github.com/MyusiZ3"
                 target="_blank"
+                rel="noopener noreferrer"
                 aria-label="GitHub Profile"
-                class="w-8 h-8 rounded-full bg-[#A754FF] flex items-center justify-center text-white hover:opacity-80 transition-all duration-300"
+                class="w-10 h-10 rounded-full bg-violet-600 flex items-center justify-center text-white hover:bg-violet-500 transition-all duration-300"
               >
-                <i class="bi bi-github text-sm"></i>
+                <i class="bi bi-github text-base" aria-hidden="true"></i>
               </a>
               <a
                 href="https://www.instagram.com/imyusi_"
                 target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Instagram Profile"
-                class="w-8 h-8 rounded-full bg-[#E1306C] flex items-center justify-center text-white hover:opacity-80 transition-all duration-300"
+                class="w-10 h-10 rounded-full bg-[#E1306C] flex items-center justify-center text-white hover:opacity-85 transition-all duration-300"
               >
-                <i class="bi bi-instagram text-sm"></i>
+                <i class="bi bi-instagram text-base" aria-hidden="true"></i>
               </a>
               <a
                 href="https://www.linkedin.com/in/muhamad-sidik-imy/"
                 target="_blank"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn Profile"
-                class="w-8 h-8 rounded-full bg-[#0077B5] flex items-center justify-center text-white hover:opacity-80 transition-all duration-300"
+                class="w-10 h-10 rounded-full bg-[#0077B5] flex items-center justify-center text-white hover:opacity-85 transition-all duration-300"
               >
-                <i class="bi bi-linkedin text-sm"></i>
+                <i class="bi bi-linkedin text-base" aria-hidden="true"></i>
               </a>
-              <!-- Universal Share Button -->
               <button
+                type="button"
                 @click="sharePortfolio"
                 aria-label="Share Portfolio"
-                class="w-8 h-8 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:border-violet-500 hover:text-violet-400 transition-all duration-300 relative group/share"
+                class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-white hover:border-violet-400 hover:text-violet-300 transition-all duration-300 relative group/share"
               >
-                <i class="bi bi-share-fill text-[10px]"></i>
+                <i class="bi bi-share-fill text-xs" aria-hidden="true"></i>
                 <span
                   v-if="copyStatus.share"
-                  class="absolute -top-10 left-1/2 -translate-x-1/2 bg-violet-600 text-[10px] px-2 py-1 rounded-md whitespace-nowrap"
+                  role="status"
+                  class="absolute -top-10 left-1/2 -translate-x-1/2 bg-violet-600 text-white text-[10px] px-2 py-1 rounded-md whitespace-nowrap"
                   >Link Copied!</span
                 >
               </button>
@@ -221,7 +232,12 @@
             >
               <img
                 src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg"
-                alt="Figma"
+                alt=""
+                aria-hidden="true"
+                width="16"
+                height="16"
+                loading="lazy"
+                decoding="async"
                 class="w-4 h-4 object-contain group-hover:rotate-12 transition-transform duration-300"
               />
               <span class="text-[12px] font-medium tracking-wide"
@@ -243,6 +259,10 @@
               <img
                 src="/images/logo.webp"
                 alt="Logo"
+                width="40"
+                height="40"
+                loading="lazy"
+                decoding="async"
                 class="w-10 h-10 object-contain filter brightness-200"
               />
               <div class="text-white font-bold leading-tight text-sm text-left">
@@ -288,15 +308,16 @@
               <p class="text-xs text-gray-400 mt-1 font-['Roboto']">{{ t('contact_form_sub') }}</p>
             </div>
 
-            <!-- Success State -->
             <div
               v-if="formStatus === 'success'"
+              role="status"
+              aria-live="polite"
               class="bg-emerald-500/10 border border-emerald-500/30 rounded-lg p-6 text-center space-y-3"
             >
               <div
                 class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto text-2xl"
               >
-                <i class="bi bi-check-circle-fill"></i>
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
               </div>
               <h4 class="text-white font-bold font-['Poppins'] text-lg">
                 {{ t('contact_form_success_title') }}
@@ -306,72 +327,95 @@
                 <strong>muhamadsidik.work.id@gmail.com</strong>.
               </p>
               <button
+                type="button"
                 @click="formStatus = 'idle'"
-                class="mt-2 px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs font-medium font-['Roboto'] rounded-md transition-colors"
+                class="mt-2 px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white text-xs font-medium font-['Roboto'] rounded-md transition-colors"
               >
                 {{ t('contact_form_send_another') }}
               </button>
             </div>
 
-            <!-- Contact Form -->
             <form v-else @submit.prevent="handleFormSubmit" class="space-y-4">
-              <!-- Name & Email grid -->
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label class="block text-xs font-medium text-gray-300 mb-1.5 font-['Roboto']">{{
-                    t('contact_form_name')
-                  }}</label>
+                  <label
+                    for="contact-name"
+                    class="block text-xs font-medium text-gray-300 mb-1.5 font-['Roboto']"
+                    >{{ t('contact_form_name') }}</label
+                  >
                   <input
+                    id="contact-name"
+                    name="name"
+                    autocomplete="name"
+                    enterkeyhint="next"
                     v-model="form.name"
                     type="text"
                     required
                     :placeholder="t('contact_form_name_placeholder')"
-                    class="w-full bg-[#222225] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm font-['Roboto'] text-white placeholder-gray-500 outline-none focus:border-white/30 focus:bg-[#28282C] transition-all"
+                    class="w-full bg-[#222225] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm font-['Roboto'] text-white placeholder-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:border-violet-400 focus:bg-[#28282C] transition-all"
                   />
                 </div>
                 <div>
-                  <label class="block text-xs font-medium text-gray-300 mb-1.5 font-['Roboto']">{{
-                    t('contact_form_email')
-                  }}</label>
+                  <label
+                    for="contact-email"
+                    class="block text-xs font-medium text-gray-300 mb-1.5 font-['Roboto']"
+                    >{{ t('contact_form_email') }}</label
+                  >
                   <input
+                    id="contact-email"
+                    name="email"
+                    autocomplete="email"
+                    enterkeyhint="next"
                     v-model="form.email"
                     type="email"
                     required
                     :placeholder="t('contact_form_email_placeholder')"
-                    class="w-full bg-[#222225] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm font-['Roboto'] text-white placeholder-gray-500 outline-none focus:border-white/30 focus:bg-[#28282C] transition-all"
+                    class="w-full bg-[#222225] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm font-['Roboto'] text-white placeholder-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:border-violet-400 focus:bg-[#28282C] transition-all"
                   />
                 </div>
               </div>
 
-              <!-- Subject -->
               <div>
-                <label class="block text-xs font-medium text-gray-300 mb-1.5 font-['Roboto']">{{
-                  t('contact_form_subject')
-                }}</label>
+                <label
+                  for="contact-subject"
+                  class="block text-xs font-medium text-gray-300 mb-1.5 font-['Roboto']"
+                  >{{ t('contact_form_subject') }}</label
+                >
                 <input
+                  id="contact-subject"
+                  name="subject"
+                  enterkeyhint="next"
                   v-model="form.subject"
                   type="text"
                   :placeholder="t('contact_form_subject_placeholder')"
-                  class="w-full bg-[#222225] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm font-['Roboto'] text-white placeholder-gray-500 outline-none focus:border-white/30 focus:bg-[#28282C] transition-all"
+                  class="w-full bg-[#222225] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm font-['Roboto'] text-white placeholder-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:border-violet-400 focus:bg-[#28282C] transition-all"
                 />
               </div>
 
-              <!-- Message -->
               <div>
-                <label class="block text-xs font-medium text-gray-300 mb-1.5 font-['Roboto']">{{
-                  t('contact_form_message')
-                }}</label>
+                <label
+                  for="contact-message"
+                  class="block text-xs font-medium text-gray-300 mb-1.5 font-['Roboto']"
+                  >{{ t('contact_form_message') }}</label
+                >
                 <textarea
+                  id="contact-message"
+                  name="message"
+                  enterkeyhint="send"
                   v-model="form.message"
                   required
                   rows="4"
                   :placeholder="t('contact_form_message_placeholder')"
-                  class="w-full bg-[#222225] border border-white/10 rounded-lg px-3.5 py-2.5 text-sm font-['Roboto'] text-white placeholder-gray-500 outline-none focus:border-white/30 focus:bg-[#28282C] transition-all resize-none"
+                  class="w-full bg-[#222225] border border-white/15 rounded-lg px-3.5 py-2.5 text-sm font-['Roboto'] text-white placeholder-gray-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400 focus-visible:border-violet-400 focus:bg-[#28282C] transition-all resize-none"
                 ></textarea>
               </div>
 
-              <!-- Error status -->
-              <p v-if="formStatus === 'error'" class="text-red-400 text-xs font-['Roboto']">
+              <p
+                v-if="formStatus === 'error'"
+                role="alert"
+                aria-live="assertive"
+                class="text-red-400 text-xs font-['Roboto']"
+              >
                 {{ t('contact_form_error') }}
               </p>
 
@@ -403,67 +447,90 @@
       <div class="w-full mt-16 relative">
         <div
           class="h-px w-full bg-linear-to-r from-transparent via-white/20 to-transparent relative overflow-hidden"
-        >
-          <div
-            class="absolute inset-0 bg-linear-to-r from-transparent via-white/30 to-transparent animate-shimmer"
-          ></div>
-        </div>
+          aria-hidden="true"
+        ></div>
 
-        <div
-          class="py-6 overflow-hidden whitespace-nowrap opacity-30 select-none cursor-default relative marquee-section"
-        >
+        <div class="relative flex items-center">
           <div
-            class="inline-block animate-marquee-slow font-['Poppins'] text-sm sm:text-base tracking-[0.3em] text-zinc-400 pr-4 uppercase"
+            class="py-6 overflow-hidden whitespace-nowrap opacity-40 select-none cursor-default relative marquee-section flex-1"
+            :class="{ 'marquee-paused': isMarqueePaused }"
+            aria-hidden="true"
           >
-            CREATIVE TECHNOLOGIST <span class="text-zinc-600">//</span>
-            <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
-              >FULL-STACK DEVELOPER</span
+            <div
+              class="inline-block animate-marquee-slow font-['Poppins'] text-sm sm:text-base tracking-[0.3em] text-zinc-400 pr-4 uppercase"
             >
-            <span class="text-zinc-600">//</span> INTERACTIVE 3D &amp; AR
-            <span class="text-zinc-600">//</span>
-            <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
-              >UI/UX DESIGNER</span
+              CREATIVE TECHNOLOGIST <span class="text-zinc-600">//</span>
+              <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
+                >FULL-STACK DEVELOPER</span
+              >
+              <span class="text-zinc-600">//</span> INTERACTIVE 3D &amp; AR
+              <span class="text-zinc-600">//</span>
+              <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
+                >UI/UX DESIGNER</span
+              >
+              <span class="text-zinc-600">//</span> IT SUPPORT ENGINEER
+              <span class="text-zinc-600">//</span>&nbsp; CREATIVE TECHNOLOGIST
+              <span class="text-zinc-600">//</span>
+              <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
+                >FULL-STACK DEVELOPER</span
+              >
+              <span class="text-zinc-600">//</span> INTERACTIVE 3D &amp; AR
+              <span class="text-zinc-600">//</span>
+              <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
+                >UI/UX DESIGNER</span
+              >
+              <span class="text-zinc-600">//</span> IT SUPPORT ENGINEER
+              <span class="text-zinc-600">//</span>&nbsp;
+            </div>
+            <div
+              class="inline-block animate-marquee-slow font-['Poppins'] text-sm sm:text-base tracking-[0.3em] text-zinc-400 pr-4 uppercase"
             >
-            <span class="text-zinc-600">//</span> IT SUPPORT ENGINEER
-            <span class="text-zinc-600">//</span>&nbsp; CREATIVE TECHNOLOGIST
-            <span class="text-zinc-600">//</span>
-            <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
-              >FULL-STACK DEVELOPER</span
-            >
-            <span class="text-zinc-600">//</span> INTERACTIVE 3D &amp; AR
-            <span class="text-zinc-600">//</span>
-            <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
-              >UI/UX DESIGNER</span
-            >
-            <span class="text-zinc-600">//</span> IT SUPPORT ENGINEER
-            <span class="text-zinc-600">//</span>&nbsp;
+              CREATIVE TECHNOLOGIST <span class="text-zinc-600">//</span>
+              <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
+                >FULL-STACK DEVELOPER</span
+              >
+              <span class="text-zinc-600">//</span> INTERACTIVE 3D &amp; AR
+              <span class="text-zinc-600">//</span>
+              <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
+                >UI/UX DESIGNER</span
+              >
+              <span class="text-zinc-600">//</span> IT SUPPORT ENGINEER
+              <span class="text-zinc-600">//</span>&nbsp; CREATIVE TECHNOLOGIST
+              <span class="text-zinc-600">//</span>
+              <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
+                >FULL-STACK DEVELOPER</span
+              >
+              <span class="text-zinc-600">//</span> INTERACTIVE 3D &amp; AR
+              <span class="text-zinc-600">//</span>
+              <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
+                >UI/UX DESIGNER</span
+              >
+              <span class="text-zinc-600">//</span> IT SUPPORT ENGINEER
+              <span class="text-zinc-600">//</span>&nbsp;
+            </div>
           </div>
-          <div
-            class="inline-block animate-marquee-slow font-['Poppins'] text-sm sm:text-base tracking-[0.3em] text-zinc-400 pr-4 uppercase"
+
+          <button
+            type="button"
+            @click="isMarqueePaused = !isMarqueePaused"
+            :aria-pressed="isMarqueePaused"
+            :aria-label="
+              isMarqueePaused
+                ? lang === 'ID'
+                  ? 'Jalankan teks berjalan'
+                  : 'Play marquee'
+                : lang === 'ID'
+                  ? 'Jeda teks berjalan'
+                  : 'Pause marquee'
+            "
+            class="ml-3 shrink-0 min-w-9 min-h-9 rounded-lg border border-white/15 bg-white/5 text-zinc-300 hover:text-white hover:border-white/30 flex items-center justify-center transition-colors"
           >
-            CREATIVE TECHNOLOGIST <span class="text-zinc-600">//</span>
-            <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
-              >FULL-STACK DEVELOPER</span
-            >
-            <span class="text-zinc-600">//</span> INTERACTIVE 3D &amp; AR
-            <span class="text-zinc-600">//</span>
-            <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
-              >UI/UX DESIGNER</span
-            >
-            <span class="text-zinc-600">//</span> IT SUPPORT ENGINEER
-            <span class="text-zinc-600">//</span>&nbsp; CREATIVE TECHNOLOGIST
-            <span class="text-zinc-600">//</span>
-            <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
-              >FULL-STACK DEVELOPER</span
-            >
-            <span class="text-zinc-600">//</span> INTERACTIVE 3D &amp; AR
-            <span class="text-zinc-600">//</span>
-            <span class="text-transparent [-webkit-text-stroke:1px_rgba(161,161,170,0.8)]"
-              >UI/UX DESIGNER</span
-            >
-            <span class="text-zinc-600">//</span> IT SUPPORT ENGINEER
-            <span class="text-zinc-600">//</span>&nbsp;
-          </div>
+            <i
+              :class="isMarqueePaused ? 'bi bi-play-fill' : 'bi bi-pause-fill'"
+              class="text-xs"
+              aria-hidden="true"
+            ></i>
+          </button>
         </div>
 
         <div class="pt-8 text-center relative z-30">
@@ -483,22 +550,7 @@
         </div>
       </div>
     </div>
-
-    <div
-      v-for="heart in heartParticles"
-      :key="heart.id"
-      class="fixed pointer-events-none z-9999 text-violet-500"
-      :style="{
-        left: heart.x + 'px',
-        top: heart.y + 'px',
-        opacity: heart.opacity,
-        transform: `translate(-50%, -50%) scale(${heart.scale}) rotate(${heart.rotate}deg)`,
-        transition: 'all 0.8s ease-out',
-      }"
-    >
-      <i class="bi bi-heart-fill text-lg"></i>
-    </div>
-  </section>
+  </footer>
 </template>
 
 <script setup>
@@ -507,12 +559,9 @@ import { useLanguage } from '@/composables/useLanguage'
 
 const { t, lang } = useLanguage()
 
-const localTime = ref('')
-let timeInterval = null
-
-// --- Contact Form ---
+const isMarqueePaused = ref(false)
 const form = ref({ name: '', email: '', subject: '', message: '' })
-const formStatus = ref('idle') // 'idle' | 'loading' | 'success' | 'error'
+const formStatus = ref('idle')
 const cooldownTimer = ref(0)
 let cooldownInterval = null
 
@@ -524,6 +573,7 @@ const startCooldown = (seconds = 15) => {
       cooldownTimer.value--
     } else {
       clearInterval(cooldownInterval)
+      cooldownInterval = null
     }
   }, 1000)
 }
@@ -571,35 +621,17 @@ const handleFormSubmit = async () => {
   }
 }
 
-const updateLocalTime = () => {
-  const options = {
-    timeZone: 'Asia/Jakarta',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  }
-  localTime.value = new Intl.DateTimeFormat('en-US', options).format(new Date())
-}
-
-onMounted(() => {
-  updateLocalTime()
-  timeInterval = setInterval(updateLocalTime, 1000)
-})
-
 onUnmounted(() => {
-  if (timeInterval) clearInterval(timeInterval)
+  if (cooldownInterval) clearInterval(cooldownInterval)
 })
 
-const showCVOptions = ref(false)
 const viewCount = ref('...')
 const copyStatus = ref({ phone: false, email: false, share: false })
-const downloading = ref({ designer: false, developer: false })
 
 const sharePortfolio = async () => {
   const shareData = {
     title: 'Muhamad Sidik | Creative Technologist',
-    text: 'Check out this amazing creative portfolio by Muhamad Sidik!',
+    text: 'Portfolio of Muhamad Sidik (Creative Technologist).',
     url: window.location.href,
   }
 
@@ -607,11 +639,12 @@ const sharePortfolio = async () => {
     if (navigator.share) {
       await navigator.share(shareData)
     } else {
-      // Fallback: Copy Link
       await copyToClipboard(window.location.href, 'share')
     }
   } catch (err) {
-    console.error('Sharing failed:', err)
+    if (err?.name !== 'AbortError') {
+      console.error('Sharing failed:', err)
+    }
   }
 }
 
@@ -640,14 +673,6 @@ const copyToClipboard = async (text, type) => {
   }
 }
 
-const trackDownload = (type) => {
-  downloading.value[type] = true
-  setTimeout(() => {
-    downloading.value[type] = false
-  }, 3000)
-}
-
-// Fetch and increment view count with 258+ base count
 const BASE_VIEW_COUNT = 258
 
 onMounted(async () => {
@@ -687,89 +712,16 @@ onMounted(async () => {
         localStorage.setItem(STORAGE_KEY, finalCount.toString())
       }
     }
-  } catch (error) {
-    // Keep local stored count (minimum 258+)
+  } catch {
+    // Keep local stored count when counter endpoint is unreachable
   }
 })
-
-// Heart Particles Logic
-const heartIconRef = ref(null)
-const heartParticles = ref([])
-let heartPid = 0
-
-const spawnHeartParticles = () => {
-  if (!heartIconRef.value) return
-  const rect = heartIconRef.value.getBoundingClientRect()
-  const centerX = rect.left + rect.width / 2
-  const centerY = rect.top + rect.height / 2
-
-  const count = 12
-  const newParticles = []
-
-  for (let i = 0; i < count; i++) {
-    const id = heartPid++
-    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5
-    const velocity = 80 + Math.random() * 100
-
-    const p = {
-      id,
-      x: centerX,
-      y: centerY,
-      opacity: 1,
-      scale: 0.5 + Math.random() * 1.5,
-      rotate: Math.random() * 360,
-    }
-    newParticles.push(p)
-    heartParticles.value.push(p)
-
-    setTimeout(() => {
-      p.x += Math.cos(angle) * velocity
-      p.y += Math.sin(angle) * velocity - 40
-      p.opacity = 0
-      p.scale = 0
-      p.rotate += 180
-    }, 50)
-  }
-
-  setTimeout(() => {
-    heartParticles.value = heartParticles.value.filter((p) => !newParticles.includes(p))
-  }, 1000)
-}
 </script>
 
 <style scoped>
 .marquee-section {
   mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
   -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
-}
-
-.marquee-wrapper {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-@keyframes blob {
-  0% {
-    transform: translate(0px, 0px) scale(1);
-  }
-  33% {
-    transform: translate(30px, -50px) scale(1.1);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.9);
-  }
-  100% {
-    transform: translate(0px, 0px) scale(1);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
 }
 
 @keyframes marquee-slow {
@@ -781,49 +733,12 @@ const spawnHeartParticles = () => {
   }
 }
 
-.animate-blob {
-  animation: blob 7s infinite;
-}
-
-.animation-delay-2000 {
-  animation-delay: 2s;
-}
-
-.animate-shimmer {
-  animation: shimmer 3s infinite linear;
-}
-
 .animate-marquee-slow {
   animation: marquee-slow 30s linear infinite;
 }
 
-.animate-bounce-slow {
-  animation: bounce 3s infinite;
-}
-
-@keyframes bounce {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-@keyframes eye-blink {
-  0%,
-  45%,
-  55%,
-  100% {
-    transform: scaleY(1);
-  }
-  50% {
-    transform: scaleY(0);
-  }
-}
-
-.animate-eye-blink {
-  animation: eye-blink 3s infinite;
+.marquee-section:hover .animate-marquee-slow,
+.marquee-paused .animate-marquee-slow {
+  animation-play-state: paused;
 }
 </style>

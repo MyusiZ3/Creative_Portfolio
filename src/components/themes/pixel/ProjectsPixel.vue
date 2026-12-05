@@ -521,7 +521,7 @@ const projects = [
   },
   {
     id: "stellar",
-    title: "Stellar Adventures – AR Game",
+    title: "Stellar Adventures – AR Project",
     category: "game",
     shortDesc:
       "Gim Augmented Reality ruang angkasa yang memadukan dunia fisik dan obyek digital 3D.",

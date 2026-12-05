@@ -58,14 +58,12 @@
             y: 0,
             transition: { duration: 700, delay: 150, ease: 'easeOut' },
           }"
-          class="text-sm lg:text-base text-gray-700 font-['Roboto'] font-normal leading-relaxed mb-10 flex items-start gap-2 max-w-4xl"
+          class="text-sm lg:text-base text-slate-700 font-['Roboto'] font-normal leading-relaxed mb-10 max-w-4xl"
         >
-          <span class="text-violet-500 text-xl font-normal leading-none mt-1">✦</span>
           <span>{{ t('exp_desc') }}</span>
         </div>
 
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
-          <!-- Work & Organizational Experience -->
           <h3
             v-motion
             :initial="{ opacity: 0, x: -40 }"
@@ -74,12 +72,11 @@
               x: 0,
               transition: { duration: 600, ease: 'easeOut' },
             }"
-            class="text-2xl lg:text-[24px] font-bold font-['Poppins'] text-violet-500"
+            class="text-2xl lg:text-[24px] font-bold font-['Poppins'] text-violet-700"
           >
             {{ t('exp_work_org') }}
           </h3>
 
-          <!-- Global Controls -->
           <div
             v-motion
             :initial="{ opacity: 0, scale: 0.95 }"
@@ -91,27 +88,29 @@
             class="flex items-center gap-3 shrink-0"
           >
             <button
+              type="button"
               @click="toggleAll(true)"
-              class="px-4 py-2 text-[10px] lg:text-xs font-bold rounded-lg border transition-all flex items-center gap-2 uppercase tracking-wider"
+              class="min-h-10 px-4 py-2 text-xs font-bold rounded-lg border transition-all flex items-center gap-2 uppercase tracking-wider"
               :class="
                 allExpanded
-                  ? 'border-violet-200 text-violet-600 bg-violet-50/50 hover:bg-violet-50'
-                  : 'border-gray-200 text-gray-400 hover:bg-gray-50'
+                  ? 'border-violet-300 text-violet-700 bg-violet-50 hover:bg-violet-100'
+                  : 'border-slate-300 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               "
             >
-              <i class="bi bi-arrows-expand"></i>
+              <i class="bi bi-arrows-expand" aria-hidden="true"></i>
               {{ lang === 'ID' ? 'Buka Semua' : 'Expand All' }}
             </button>
             <button
+              type="button"
               @click="toggleAll(false)"
-              class="px-4 py-2 text-[10px] lg:text-xs font-bold rounded-lg border transition-all flex items-center gap-2 uppercase tracking-wider"
+              class="min-h-10 px-4 py-2 text-xs font-bold rounded-lg border transition-all flex items-center gap-2 uppercase tracking-wider"
               :class="
                 !allExpanded
-                  ? 'border-violet-200 text-violet-600 bg-violet-50/50 hover:bg-violet-50'
-                  : 'border-gray-200 text-gray-400 hover:bg-gray-50'
+                  ? 'border-violet-300 text-violet-700 bg-violet-50 hover:bg-violet-100'
+                  : 'border-slate-300 text-slate-600 hover:bg-slate-50 hover:text-slate-900'
               "
             >
-              <i class="bi bi-arrows-collapse"></i>
+              <i class="bi bi-arrows-collapse" aria-hidden="true"></i>
               {{ lang === 'ID' ? 'Tutup Semua' : 'Collapse All' }}
             </button>
           </div>
@@ -181,14 +180,14 @@
                   :class="expanded['w1'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                 >
                   <p
-                    class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                    class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                   >
                     {{ t('exp_w1_desc') }}
                   </p>
                 </div>
                 <button
                   @click="toggleDetail('w1')"
-                  class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                  class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                 >
                   <span
                     class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -256,14 +255,14 @@
                   :class="expanded['w2'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                 >
                   <p
-                    class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                    class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                   >
                     {{ t('exp_w2_desc') }}
                   </p>
                 </div>
                 <button
                   @click="toggleDetail('w2')"
-                  class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                  class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                 >
                   <span
                     class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -331,14 +330,14 @@
                   :class="expanded['w3'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                 >
                   <p
-                    class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                    class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                   >
                     {{ t('exp_w3_desc') }}
                   </p>
                 </div>
                 <button
                   @click="toggleDetail('w3')"
-                  class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                  class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                 >
                   <span
                     class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -363,13 +362,16 @@
         <!-- Toggle Earlier Experience Button -->
         <div class="flex justify-center mb-12">
           <button
+            type="button"
             @click="showEarlierWork = !showEarlierWork"
-            class="inline-flex items-center gap-2.5 px-7 py-3 rounded-full text-sm font-semibold font-['Poppins'] text-white bg-[#171717] hover:bg-violet-600 transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 group cursor-pointer"
+            :aria-expanded="showEarlierWork"
+            class="inline-flex items-center gap-2.5 px-7 py-3 rounded-full text-sm font-semibold font-['Poppins'] text-white bg-[#171717] hover:bg-violet-600 transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 group"
           >
             <span>{{ t('earlier_experience_title') }}</span>
             <i
               class="bi transition-transform duration-300"
               :class="showEarlierWork ? 'bi-chevron-up' : 'bi-chevron-down'"
+              aria-hidden="true"
             ></i>
           </button>
         </div>
@@ -446,14 +448,14 @@
                     :class="expanded['w4'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                   >
                     <p
-                      class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                      class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                     >
                       {{ t('exp_w4_desc') }}
                     </p>
                   </div>
                   <button
                     @click="toggleDetail('w4')"
-                    class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                    class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                   >
                     <span
                       class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -522,14 +524,14 @@
                     :class="expanded['w5'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                   >
                     <p
-                      class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                      class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                     >
                       {{ t('exp_w5_desc') }}
                     </p>
                   </div>
                   <button
                     @click="toggleDetail('w5')"
-                    class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                    class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                   >
                     <span
                       class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -561,7 +563,7 @@
             x: 0,
             transition: { duration: 600, ease: 'easeOut' },
           }"
-          class="text-2xl lg:text-[24px] font-bold font-['Poppins'] text-violet-500 mb-8 mt-4"
+          class="text-2xl lg:text-[24px] font-bold font-['Poppins'] text-violet-700 mb-8 mt-4"
         >
           {{ t('exp_proj_title') }}
         </h3>
@@ -629,7 +631,7 @@
                   :class="expanded['p8'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                 >
                   <p
-                    class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                    class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                   >
                     {{ t('exp_p8_desc') }}
                   </p>
@@ -646,7 +648,7 @@
                 </div>
                 <button
                   @click="toggleDetail('p8')"
-                  class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                  class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                 >
                   <span
                     class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -715,16 +717,15 @@
                   :class="expanded['p7'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                 >
                   <p
-                    class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                    class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                   >
                     {{ t('exp_p7_desc') }}
                   </p>
 
-                  <!-- Highlights / Tags -->
                   <div
-                    class="mt-3 flex items-center gap-4 text-xs font-bold text-gray-400 uppercase tracking-widest font-mono"
+                    class="mt-3 flex items-center gap-4 text-xs font-bold text-slate-600 uppercase tracking-wider font-mono"
                   >
-                    <span>✦ HKI Registered No. 001400842</span>
+                    <span>HKI Registered No. 001400842</span>
                   </div>
 
                   <div class="mt-4 pt-3 border-t border-gray-100 flex flex-wrap items-center gap-2">
@@ -740,7 +741,7 @@
                 </div>
                 <button
                   @click="toggleDetail('p7')"
-                  class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                  class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                 >
                   <span
                     class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -809,7 +810,7 @@
                   :class="expanded['p9'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                 >
                   <p
-                    class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                    class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                   >
                     {{ t('exp_p9_desc') }}
                   </p>
@@ -826,7 +827,7 @@
                 </div>
                 <button
                   @click="toggleDetail('p9')"
-                  class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                  class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                 >
                   <span
                     class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -912,7 +913,7 @@
                   :class="expanded['p1'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                 >
                   <p
-                    class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                    class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                   >
                     {{ t('exp_p1_desc') }}
                   </p>
@@ -929,7 +930,7 @@
                 </div>
                 <button
                   @click="toggleDetail('p1')"
-                  class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                  class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                 >
                   <span
                     class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -998,7 +999,7 @@
                   :class="expanded['p3'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                 >
                   <p
-                    class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                    class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                   >
                     {{ t('exp_p3_desc') }}
                   </p>
@@ -1015,7 +1016,7 @@
                 </div>
                 <button
                   @click="toggleDetail('p3')"
-                  class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                  class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                 >
                   <span
                     class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -1084,7 +1085,7 @@
                   :class="expanded['p2'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                 >
                   <p
-                    class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                    class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                   >
                     {{ t('exp_p2_desc') }}
                   </p>
@@ -1101,7 +1102,7 @@
                 </div>
                 <button
                   @click="toggleDetail('p2')"
-                  class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                  class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                 >
                   <span
                     class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -1187,7 +1188,7 @@
                   :class="expanded['p4'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                 >
                   <p
-                    class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                    class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                   >
                     {{ t('exp_p4_desc') }}
                   </p>
@@ -1204,7 +1205,7 @@
                 </div>
                 <button
                   @click="toggleDetail('p4')"
-                  class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                  class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                 >
                   <span
                     class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -1273,7 +1274,7 @@
                   :class="expanded['p5'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                 >
                   <p
-                    class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                    class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                   >
                     {{ t('exp_p5_desc') }}
                   </p>
@@ -1290,7 +1291,7 @@
                 </div>
                 <button
                   @click="toggleDetail('p5')"
-                  class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                  class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                 >
                   <span
                     class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -1359,7 +1360,7 @@
                   :class="expanded['p6'] ? 'max-h-96 opacity-100 mb-4' : 'max-h-0 opacity-0 mb-0'"
                 >
                   <p
-                    class="text-[14px] lg:text-[15px] text-[#8E949F] leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
+                    class="text-[14px] lg:text-[15px] text-slate-600 leading-relaxed font-['Roboto'] font-regular text-justify min-h-[90px] lg:min-h-[98px]"
                   >
                     {{ t('exp_p6_desc') }}
                   </p>
@@ -1376,7 +1377,7 @@
                 </div>
                 <button
                   @click="toggleDetail('p6')"
-                  class="flex items-center gap-1.5 text-xs font-bold text-violet-600 hover:text-violet-800 transition-colors uppercase tracking-wider group"
+                  class="flex items-center gap-1.5 py-2 text-xs font-bold text-violet-700 hover:text-violet-900 transition-colors uppercase tracking-wider group"
                 >
                   <span
                     class="border-b border-transparent group-hover:border-violet-800 transition-all"
@@ -1405,10 +1406,11 @@
             class="inline-flex items-center gap-3 px-8 py-3.5 rounded-full text-sm font-semibold font-['Poppins'] text-white bg-[#171717] hover:bg-violet-600 transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 group"
           >
             <span>{{
-              lang === 'ID' ? 'Lihat Semua Studi Kasus' : 'Explore All Case Studies'
+              lang === 'ID' ? 'Lihat Semua Studi Kasus' : 'View All Case Studies'
             }}</span>
             <i
               class="bi bi-arrow-up-right transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              aria-hidden="true"
             ></i>
           </a>
         </div>

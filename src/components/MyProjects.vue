@@ -892,7 +892,7 @@ const projects = computed(() => {
       _dir: 'next',
     },
     {
-      name: 'Stellar Adventures – AR Game Project',
+      name: 'Stellar Adventures – AR Project',
       icon: 'bi-stars',
       role: isId ? 'AR Developer & Environment Designer' : 'AR Developer & Environment Designer',
       teamInfo: isId ? 'Proyek Tim | Sep 2024 – Feb 2025' : 'Team Project | Sep 2024 – Feb 2025',

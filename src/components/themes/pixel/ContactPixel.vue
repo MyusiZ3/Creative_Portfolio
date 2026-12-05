@@ -1,5 +1,5 @@
 <template>
-  <section
+  <footer
     id="contact"
     class="py-20 bg-[#0d1117] text-[#f0f6fc] font-mono border-t-4 border-black relative"
   >
@@ -41,60 +41,75 @@
               <!-- Player Name -->
               <div>
                 <label
+                  for="pixel-contact-name"
                   class="block text-xs font-bold text-[#00ff66] uppercase mb-1 font-silkscreen"
                 >
                   PLAYER NAME [ID]:
                 </label>
                 <input
+                  id="pixel-contact-name"
+                  name="name"
+                  autocomplete="name"
                   v-model="form.name"
                   type="text"
                   required
                   placeholder="ENTER YOUR NAME..."
-                  class="w-full bg-[#0d1117] border-2 border-black p-3 text-xs font-mono text-[#f0f6fc] focus:border-[#00ff66] focus:outline-none transition-colors"
+                  class="w-full bg-[#0d1117] border-2 border-black p-3 text-xs font-mono text-[#f0f6fc] focus:border-[#00ff66] focus-visible:ring-2 focus-visible:ring-[#00ff66] focus-visible:outline-none transition-colors"
                 />
               </div>
 
-              <!-- Player Email -->
               <div>
                 <label
+                  for="pixel-contact-email"
                   class="block text-xs font-bold text-[#00f0ff] uppercase mb-1 font-silkscreen"
                 >
                   PLAYER EMAIL:
                 </label>
                 <input
+                  id="pixel-contact-email"
+                  name="email"
+                  autocomplete="email"
                   v-model="form.email"
                   type="email"
                   required
                   placeholder="PLAYER@DOMAIN.COM..."
-                  class="w-full bg-[#0d1117] border-2 border-black p-3 text-xs font-mono text-[#f0f6fc] focus:border-[#00f0ff] focus:outline-none transition-colors"
+                  class="w-full bg-[#0d1117] border-2 border-black p-3 text-xs font-mono text-[#f0f6fc] focus:border-[#00f0ff] focus-visible:ring-2 focus-visible:ring-[#00f0ff] focus-visible:outline-none transition-colors"
                 />
               </div>
             </div>
 
-            <!-- Transmission Subject [Optional] -->
             <div>
-              <label class="block text-xs font-bold text-[#ffd700] uppercase mb-1 font-silkscreen">
+              <label
+                for="pixel-contact-subject"
+                class="block text-xs font-bold text-[#ffd700] uppercase mb-1 font-silkscreen"
+              >
                 TRANSMISSION SUBJECT [OPTIONAL]:
               </label>
               <input
+                id="pixel-contact-subject"
+                name="subject"
                 v-model="form.subject"
                 type="text"
                 placeholder="MESSAGE SUBJECT OR TOPIC..."
-                class="w-full bg-[#0d1117] border-2 border-black p-3 text-xs font-mono text-[#f0f6fc] focus:border-[#ffd700] focus:outline-none transition-colors"
+                class="w-full bg-[#0d1117] border-2 border-black p-3 text-xs font-mono text-[#f0f6fc] focus:border-[#ffd700] focus-visible:ring-2 focus-visible:ring-[#ffd700] focus-visible:outline-none transition-colors"
               />
             </div>
 
-            <!-- Transmission Message -->
             <div>
-              <label class="block text-xs font-bold text-[#ff0055] uppercase mb-1 font-silkscreen">
+              <label
+                for="pixel-contact-message"
+                class="block text-xs font-bold text-[#ff0055] uppercase mb-1 font-silkscreen"
+              >
                 TRANSMISSION MESSAGE:
               </label>
               <textarea
+                id="pixel-contact-message"
+                name="message"
                 v-model="form.message"
                 required
                 rows="4"
                 placeholder="ENTER YOUR TRANSMISSION IN DETAIL..."
-                class="w-full bg-[#0d1117] border-2 border-black p-3 text-xs font-mono text-[#f0f6fc] focus:border-[#ff0055] focus:outline-none transition-colors"
+                class="w-full bg-[#0d1117] border-2 border-black p-3 text-xs font-mono text-[#f0f6fc] focus:border-[#ff0055] focus-visible:ring-2 focus-visible:ring-[#ff0055] focus-visible:outline-none transition-colors"
               ></textarea>
             </div>
 
@@ -254,7 +269,7 @@
         </div>
       </div>
     </div>
-  </section>
+  </footer>
 </template>
 
 <script setup>

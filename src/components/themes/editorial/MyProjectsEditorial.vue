@@ -11,9 +11,9 @@
         :visible-once="{ opacity: 1, y: 0, transition: { duration: 600 } }"
         class="text-center mb-16 lg:mb-24"
       >
-        <div class="flex justify-center mb-4">
+        <div class="flex justify-center mb-3">
           <span
-            class="inline-block bg-[#8B5CF6] text-white font-['Poppins'] font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-2 rounded-full shadow-lg shadow-violet-500/20"
+            class="inline-block text-violet-400 font-mono font-semibold text-xs uppercase tracking-[0.2em]"
           >
             {{ lang === 'ID' ? 'Karya' : 'Works' }}
           </span>
@@ -146,6 +146,10 @@
                     <img
                       :src="project.images[0]"
                       :alt="`${project.name} main view`"
+                      width="800"
+                      height="500"
+                      loading="lazy"
+                      decoding="async"
                       class="w-full h-full object-cover transition-transform duration-700 group-hover/hero:scale-105"
                     />
                     <div
@@ -166,6 +170,10 @@
                     <img
                       :src="project.images[1] || project.images[0]"
                       :alt="`${project.name} stack 2`"
+                      width="500"
+                      height="500"
+                      loading="lazy"
+                      decoding="async"
                       class="w-full h-full object-cover transition-transform duration-700 group-hover/card2:scale-110"
                     />
                     <div
@@ -182,6 +190,10 @@
                     <img
                       :src="project.images[2]"
                       :alt="`${project.name} stack 3`"
+                      width="640"
+                      height="400"
+                      loading="lazy"
+                      decoding="async"
                       class="w-full h-full object-cover rounded-xl transition-transform duration-700 group-hover/card3:scale-105"
                     />
                     <div
@@ -306,6 +318,10 @@
                     <img
                       :src="project.images[0]"
                       :alt="`${project.name} wide banner`"
+                      width="800"
+                      height="500"
+                      loading="lazy"
+                      decoding="async"
                       class="w-full h-full object-cover transition-transform duration-700 group-hover/banner:scale-105"
                     />
                     <div
@@ -327,6 +343,10 @@
                     <img
                       :src="project.images[2]"
                       :alt="`${project.name} left overlay`"
+                      width="560"
+                      height="420"
+                      loading="lazy"
+                      decoding="async"
                       class="w-full h-full object-cover transition-transform duration-700 group-hover/corner1:scale-110"
                     />
                     <div
@@ -342,6 +362,10 @@
                     <img
                       :src="project.images[1] || project.images[0]"
                       :alt="`${project.name} right overlay`"
+                      width="560"
+                      height="420"
+                      loading="lazy"
+                      decoding="async"
                       class="w-full h-full object-cover transition-transform duration-700 group-hover/corner2:scale-110"
                     />
                     <div
@@ -370,10 +394,15 @@
               <!-- Project Title & Subtitle Info -->
               <div class="space-y-2">
                 <h3
-                  class="text-2xl lg:text-3xl xl:text-4xl font-bold font-['Poppins'] text-white tracking-tight leading-snug cursor-pointer hover:text-zinc-300 transition-colors"
-                  @click="openLightbox(index, 0)"
+                  class="text-2xl lg:text-3xl xl:text-4xl font-bold font-['Poppins'] text-white tracking-tight leading-snug"
                 >
-                  {{ project.name }}
+                  <button
+                    type="button"
+                    class="text-left hover:text-zinc-300 transition-colors"
+                    @click="openLightbox(index, 0)"
+                  >
+                    {{ project.name }}
+                  </button>
                 </h3>
                 <p class="text-xs text-zinc-400 font-['Roboto'] font-normal">
                   {{ t('my_proj_role') }}:
@@ -396,22 +425,25 @@
                     <div
                       v-for="tool in project.toolIcons"
                       :key="tool.name"
-                      class="relative group/tool flex items-center justify-center w-8 h-8 rounded-lg bg-white/4 border border-white/10 hover:border-violet-500/50 hover:bg-white/8 transition-all duration-200 cursor-pointer shadow-sm hover:scale-105"
+                      tabindex="0"
+                      class="relative group/tool flex items-center justify-center w-8 h-8 rounded-lg bg-white/4 border border-white/10 hover:border-violet-400/50 hover:bg-white/8 transition-all duration-200 shadow-sm hover:scale-105"
                     >
                       <img
                         :src="tool.icon"
                         :alt="tool.name"
+                        width="16"
+                        height="16"
                         class="w-4 h-4 object-contain transition-transform"
                         :class="tool.invert ? 'brightness-0 invert opacity-90' : ''"
                         loading="lazy"
+                        decoding="async"
                       />
-                      <!-- Tooltip on hover -->
                       <div
-                        class="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover/tool:opacity-100 -translate-y-1 group-hover/tool:translate-y-0 transition-all duration-150 py-0.5 px-2 rounded-md bg-zinc-900/95 border border-white/20 text-[10px] font-medium text-zinc-200 whitespace-nowrap z-50 shadow-xl backdrop-blur-sm"
+                        class="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 opacity-0 group-hover/tool:opacity-100 group-focus-within/tool:opacity-100 -translate-y-1 group-hover/tool:translate-y-0 group-focus-within/tool:translate-y-0 transition-all duration-150 py-0.5 px-2 rounded-md bg-zinc-900 border border-white/20 text-[10px] font-medium text-zinc-100 whitespace-nowrap z-50 shadow-xl"
                       >
                         {{ tool.name }}
                         <div
-                          class="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-4 border-transparent border-t-zinc-900/95"
+                          class="absolute top-full left-1/2 -translate-x-1/2 -mt-px border-4 border-transparent border-t-zinc-900"
                         ></div>
                       </div>
                     </div>
@@ -458,11 +490,15 @@
 
                 <!-- Action Button Row with Horizontal Quick Icons Expansion -->
                 <div class="flex items-center gap-2.5 flex-wrap project-action-popover-container">
-                  <!-- Single Clean "VIEW PROJECT" Button -->
                   <button
                     type="button"
                     @click.stop="handlePrimaryClick(project, index)"
-                    class="inline-flex items-center justify-between gap-3 px-6 py-2.5 rounded-full border font-['Poppins'] font-medium text-xs tracking-wider uppercase transition-all duration-300 group cursor-pointer shadow-sm select-none"
+                    :aria-expanded="
+                      getProjectActions(project, index).length > 1
+                        ? activeDropdown === index
+                        : undefined
+                    "
+                    class="inline-flex items-center justify-between gap-3 px-6 py-2.5 rounded-full border font-['Poppins'] font-medium text-xs tracking-wider uppercase transition-all duration-300 group shadow-sm select-none"
                     :class="
                       activeDropdown === index && getProjectActions(project, index).length > 1
                         ? 'bg-white text-zinc-950! border-white shadow-lg shadow-white/10'
@@ -569,13 +605,13 @@
             </div>
           </div>
 
-          <!-- Divider between spreads -->
           <div
             v-if="index < selectedProjects.length - 1"
             class="pt-20 lg:pt-28 flex items-center justify-center gap-4 text-zinc-400 font-mono text-xs tracking-widest select-none"
+            aria-hidden="true"
           >
             <span class="w-16 h-px bg-white/10"></span>
-            <span>— 0{{ index + 1 }} / 0{{ selectedProjects.length }} —</span>
+            <span>0{{ index + 1 }} / 0{{ selectedProjects.length }}</span>
             <span class="w-16 h-px bg-white/10"></span>
           </div>
         </article>
@@ -630,8 +666,11 @@
               <tr
                 v-for="(item, aIdx) in paginatedArchivedProjects"
                 :key="item.name"
+                tabindex="0"
                 class="group hover:bg-white/4 transition-colors cursor-pointer"
                 @click="openLightbox(getArchiveGlobalIndex(aIdx), 0)"
+                @keydown.enter.prevent="openLightbox(getArchiveGlobalIndex(aIdx), 0)"
+                @keydown.space.prevent="openLightbox(getArchiveGlobalIndex(aIdx), 0)"
                 @mouseenter="onArchiveRowEnter(item, $event)"
                 @mousemove="onArchiveRowMove($event)"
                 @mouseleave="onArchiveRowLeave"
@@ -782,33 +821,34 @@
 
           <!-- Pagination buttons -->
           <div class="flex items-center gap-1.5 select-none">
-            <!-- Prev -->
             <button
+              type="button"
               @click="setArchivePage(archivePage - 1)"
               :disabled="archivePage === 1"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all"
+              class="inline-flex items-center gap-1.5 min-h-10 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all"
               :class="
                 archivePage === 1
-                  ? 'opacity-30 cursor-not-allowed text-zinc-600 border-white/5'
-                  : 'text-zinc-300 hover:text-white hover:bg-white/5 border-white/10 hover:border-white/20 cursor-pointer'
+                  ? 'opacity-40 text-zinc-400 border-white/10'
+                  : 'text-zinc-200 hover:text-white hover:bg-white/5 border-white/15 hover:border-white/30'
               "
               aria-label="Previous Page"
             >
-              <i class="bi bi-chevron-left text-[11px]"></i>
+              <i class="bi bi-chevron-left text-[11px]" aria-hidden="true"></i>
               <span>{{ lang === 'ID' ? 'Sebelumnya' : 'Prev' }}</span>
             </button>
 
-            <!-- Numbers -->
             <div class="flex items-center gap-1">
               <button
                 v-for="p in totalArchivePages"
                 :key="p"
+                type="button"
                 @click="setArchivePage(p)"
-                class="w-8 h-8 rounded-lg text-xs font-semibold font-mono transition-all flex items-center justify-center cursor-pointer"
+                :aria-current="archivePage === p ? 'page' : undefined"
+                class="min-w-10 min-h-10 rounded-lg text-xs font-semibold font-mono transition-all flex items-center justify-center"
                 :class="
                   archivePage === p
-                    ? 'bg-violet-600 text-white shadow-lg shadow-violet-600/30'
-                    : 'text-zinc-400 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10'
+                    ? 'bg-violet-600 text-white'
+                    : 'text-zinc-300 hover:text-white hover:bg-white/5 border border-transparent hover:border-white/15'
                 "
                 :aria-label="`Page ${p}`"
               >
@@ -816,20 +856,20 @@
               </button>
             </div>
 
-            <!-- Next -->
             <button
+              type="button"
               @click="setArchivePage(archivePage + 1)"
               :disabled="archivePage === totalArchivePages"
-              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all"
+              class="inline-flex items-center gap-1.5 min-h-10 px-3 py-1.5 rounded-lg border text-xs font-medium transition-all"
               :class="
                 archivePage === totalArchivePages
-                  ? 'opacity-30 cursor-not-allowed text-zinc-600 border-white/5'
-                  : 'text-zinc-300 hover:text-white hover:bg-white/5 border-white/10 hover:border-white/20 cursor-pointer'
+                  ? 'opacity-40 text-zinc-400 border-white/10'
+                  : 'text-zinc-200 hover:text-white hover:bg-white/5 border-white/15 hover:border-white/30'
               "
               aria-label="Next Page"
             >
               <span>{{ lang === 'ID' ? 'Berikutnya' : 'Next' }}</span>
-              <i class="bi bi-chevron-right text-[11px]"></i>
+              <i class="bi bi-chevron-right text-[11px]" aria-hidden="true"></i>
             </button>
           </div>
         </div>
@@ -842,6 +882,9 @@
     <transition name="lightbox-fade">
       <div
         v-if="lightbox.open"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="currentLightboxProject ? currentLightboxProject.name : 'Project gallery'"
         class="fixed inset-0 z-9999 flex items-center justify-center pt-16 pb-28 sm:pt-20 sm:pb-32"
         @keydown.esc="closeLightbox"
         @keydown.left="lightboxPrev"
@@ -1001,6 +1044,9 @@
     <transition name="video-modal-fade">
       <div
         v-if="videoModal.open"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="getCleanTitle(videoModal.title) || 'Video Demo'"
         class="fixed inset-0 z-99999 flex items-center justify-center p-4 sm:p-6 lg:p-10 select-none"
         @keydown.esc="closeVideoModal"
       >
@@ -1091,6 +1137,9 @@
     >
       <div
         v-if="flipbookModal.open"
+        role="dialog"
+        aria-modal="true"
+        :aria-label="getCleanTitle(flipbookModal.title) || 'Interactive Flipbook'"
         class="fixed inset-0 z-99999 flex items-center justify-center p-3 sm:p-6 lg:p-8 select-none"
         @keydown.esc="closeFlipbookModal"
       >
@@ -1157,10 +1206,10 @@
               <iframe
                 v-if="flipbookModal.url"
                 :src="flipbookModal.url"
-                class="w-full h-115 sm:h-135 lg:h-150 border-0"
+                :title="`${getCleanTitle(flipbookModal.title) || 'Project'} Interactive Flipbook`"
+                class="w-full h-115 sm:h-135 lg:h-150 border-0 overflow-hidden"
                 allow="autoplay; fullscreen; clipboard-write"
                 allowfullscreen
-                scrolling="no"
               ></iframe>
             </div>
           </div>
@@ -1188,71 +1237,39 @@
           transform: 'translateY(-50%)',
         }"
       >
-        <!-- Chamfer Outer Chassis with Glow Border -->
         <div
-          class="relative w-64 sm:w-72 p-[1.5px] bg-linear-to-br from-violet-500 via-white/20 to-violet-400 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.95),0_0_35px_rgba(139,92,246,0.3)] filter backdrop-blur-md"
-          style="clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));"
+          class="relative w-64 sm:w-72 rounded-xl border border-white/15 bg-[#121215] shadow-2xl overflow-hidden"
         >
-          <!-- Inner Chassis Panel -->
-          <div
-            class="relative w-full h-44 sm:h-48 bg-[#09090c] overflow-hidden flex flex-col justify-between"
-            style="clip-path: polygon(0 0, calc(100% - 23px) 0, 100% 23px, 100% 100%, 23px 100%, 0 calc(100% - 23px));"
-          >
-            <!-- Background Full Thumbnail Image -->
+          <div class="relative w-full h-44 sm:h-48 overflow-hidden flex flex-col justify-between">
             <img
               :src="hoverPreview.image"
               :alt="hoverPreview.title"
-              class="absolute inset-0 w-full h-full object-cover scale-105"
+              width="288"
+              height="192"
+              class="absolute inset-0 w-full h-full object-cover"
               loading="eager"
             />
-            <!-- Dark Gradient Vignette Overlay -->
             <div
-              class="absolute inset-0 bg-linear-to-t from-[#09090c] via-[#09090c]/60 to-black/30 pointer-events-none"
+              class="absolute inset-0 bg-linear-to-t from-[#09090c] via-[#09090c]/55 to-black/25 pointer-events-none"
             ></div>
 
-            <!-- Top-Right Chamfer Corner Accent Wedge -->
-            <div class="absolute top-0 right-0 w-8 h-8 pointer-events-none overflow-hidden z-20">
-              <div
-                class="absolute top-0 right-0 w-4 h-4 bg-linear-to-br from-violet-400 to-violet-600 transform rotate-45 translate-x-2 -translate-y-2 shadow-sm"
-              ></div>
-            </div>
-
-            <!-- Bottom-Left Chamfer Corner Accent Wedge -->
-            <div class="absolute bottom-0 left-0 w-8 h-8 pointer-events-none overflow-hidden z-20">
-              <div
-                class="absolute bottom-0 left-0 w-4 h-4 bg-linear-to-br from-violet-600 to-violet-400 transform rotate-45 -translate-x-2 translate-y-2 shadow-sm"
-              ></div>
-            </div>
-
-            <!-- Top-Left Corner L-Bracket -->
-            <span
-              class="absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t-2 border-l-2 border-violet-400/90 z-20 pointer-events-none"
-            ></span>
-
-            <!-- Bottom-Right Corner L-Bracket -->
-            <span
-              class="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b-2 border-r-2 border-violet-400/90 z-20 pointer-events-none"
-            ></span>
-
-            <!-- Top HUD Bar: Category & Year -->
-            <div class="relative z-10 px-4 pt-3 flex items-center justify-between gap-2">
-              <div
+            <div class="relative z-10 px-3.5 pt-3 flex items-center justify-between gap-2">
+              <span
                 v-if="hoverPreview.platform"
-                class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-black/70 backdrop-blur-md border-l-2 border-violet-500 text-[10px] font-['Poppins'] font-semibold text-zinc-200 uppercase tracking-wider truncate max-w-42.5"
+                class="px-2 py-0.5 rounded bg-black/75 text-[10px] font-mono font-medium text-zinc-200 uppercase tracking-wider truncate max-w-42.5"
               >
-                <span>{{ hoverPreview.platform }}</span>
-              </div>
+                {{ hoverPreview.platform }}
+              </span>
               <span
                 v-if="hoverPreview.year"
-                class="text-[11px] font-bold font-['Poppins'] text-white drop-shadow-md ml-auto"
+                class="text-[11px] font-mono font-semibold text-white ml-auto"
               >
                 {{ hoverPreview.year }}
               </span>
             </div>
 
-            <!-- Bottom Caption: Title & Role -->
-            <div class="relative z-10 px-4 pb-3.5 pt-6 bg-linear-to-t from-[#09090c] via-[#09090c]/90 to-transparent">
-              <div class="font-['Poppins'] font-bold text-white text-sm tracking-wide truncate drop-shadow">
+            <div class="relative z-10 px-3.5 pb-3 pt-6 bg-linear-to-t from-[#09090c] via-[#09090c]/85 to-transparent">
+              <div class="font-['Poppins'] font-bold text-white text-sm tracking-wide truncate">
                 {{ hoverPreview.title }}
               </div>
               <div class="text-[11px] text-zinc-300 font-['Roboto'] truncate mt-0.5">
@@ -2015,7 +2032,7 @@ const projects = computed(() => {
     },
     {
       year: '2024 - 2025',
-      name: isId ? 'Stellar Adventures – AR Game Project' : 'Stellar Adventures – AR Game Project',
+      name: isId ? 'Stellar Adventures – AR Project' : 'Stellar Adventures – AR Project',
       icon: 'bi-stars',
       role: isId ? 'AR Developer & Environment Designer' : 'AR Developer & Environment Designer',
       teamInfo: isId ? 'Proyek Tim | Sep 2024 – Feb 2025' : 'Team Project | Sep 2024 – Feb 2025',

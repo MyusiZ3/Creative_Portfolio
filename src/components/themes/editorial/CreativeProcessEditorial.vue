@@ -3,18 +3,22 @@
     id="process"
     class="bg-[#F8FAFC] pt-16 pb-16 lg:pt-24 lg:pb-36 xl:pb-48 px-6 lg:px-10 xl:px-12 2xl:px-20 relative overflow-hidden -mb-1"
   >
-    <!-- Top Right Accent Shape -->
     <img
       src="/images/accents/accent_3.webp"
-      alt="Accent Shape"
+      alt=""
+      aria-hidden="true"
+      width="720"
+      height="240"
       loading="lazy"
       decoding="async"
       class="absolute top-0 right-0 w-24 md:w-40 lg:w-56 xl:w-180 pointer-events-none transform z-0"
     />
-    <!-- Bottom Left Accent Shape -->
     <img
       src="/images/accents/accent_3.webp"
-      alt="Accent Shape"
+      alt=""
+      aria-hidden="true"
+      width="800"
+      height="240"
       loading="lazy"
       decoding="async"
       class="absolute -bottom-1 left-0 w-32 md:w-52 lg:w-72 xl:w-200 pointer-events-none transform rotate-180 z-0"
@@ -47,9 +51,8 @@
         </p>
       </div>
 
-      <!-- 4-Stage Editorial Architectural Process Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-7 relative z-10">
-        <div
+      <ol class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-7 relative z-10 list-none p-0 m-0">
+        <li
           v-for="(stage, idx) in stages"
           :key="stage.id"
           v-motion
@@ -104,8 +107,8 @@
               </li>
             </ul>
           </div>
-        </div>
-      </div>
+        </li>
+      </ol>
     </div>
   </section>
 </template>

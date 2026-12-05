@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, computed } from 'vue'
+import { ref, watch, computed, onUnmounted } from 'vue'
 import { useTheme } from '@/composables/useTheme'
 
 const { currentTheme } = useTheme()
@@ -14,7 +14,13 @@ const props = defineProps({
 
 const emit = defineEmits(['done'])
 
-const phase = ref('idle') // idle -> enter -> hold -> exit -> idle
+const phase = ref('idle')
+let timers = []
+
+const clearTimers = () => {
+  timers.forEach((id) => clearTimeout(id))
+  timers = []
+}
 
 const formattedLabel = computed(() => {
   return props.label ? props.label.trim() : 'NAVIGATION'
@@ -23,27 +29,31 @@ const formattedLabel = computed(() => {
 watch(
   () => props.active,
   (val) => {
+    clearTimers()
     if (val) {
-      phase.value = 'enter'
-
-      // Hold screen coverage briefly while scrolling
-      setTimeout(() => {
-        phase.value = 'hold'
-      }, 450)
-
-      // Start wiping out to reveal target section
-      setTimeout(() => {
-        phase.value = 'exit'
-      }, 800)
-
-      // Reset to idle
-      setTimeout(() => {
+      if (
+        typeof window !== 'undefined' &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
         phase.value = 'idle'
         emit('done')
-      }, 1250)
+        return
+      }
+
+      phase.value = 'enter'
+      timers.push(setTimeout(() => { phase.value = 'hold' }, 450))
+      timers.push(setTimeout(() => { phase.value = 'exit' }, 800))
+      timers.push(
+        setTimeout(() => {
+          phase.value = 'idle'
+          emit('done')
+        }, 1250),
+      )
     }
   },
 )
+
+onUnmounted(clearTimers)
 </script>
 
 <template>
@@ -68,7 +78,7 @@ watch(
                   : 'text-zinc-400'
               "
             >
-              {{ currentTheme === 'pixel' ? '⚡ GAME_SYS' : '✦ PORTFOLIO' }}
+              {{ currentTheme === 'pixel' ? 'GAME_SYS' : 'PORTFOLIO' }}
             </span>
             <h2
               class="reveal-title"

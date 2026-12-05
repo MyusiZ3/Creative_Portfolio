@@ -81,11 +81,10 @@ const dotOpacity = ref(0)
 const ripples = ref([])
 let rippleId = 0
 
-// 3 trailing ring circles with different spring speeds
 const circleConfig = [
-  { stiffness: 0.005, damping: 0.88 }, // large, slowest — very lazy
-  { stiffness: 0.015, damping: 0.87 }, // medium
-  { stiffness: 0.025, damping: 0.86 }, // small, faster but still smooth
+  { stiffness: 0.005, damping: 0.88 },
+  { stiffness: 0.015, damping: 0.87 },
+  { stiffness: 0.025, damping: 0.86 },
 ]
 
 const circles = reactive(
@@ -143,28 +142,25 @@ const spawnRipple = (cx, cy) => {
     style: {
       left: `${cx}px`,
       top: `${cy}px`,
-      width: '8px',
-      height: '8px',
+      width: '60px',
+      height: '60px',
       opacity: 0.7,
       borderColor: currentTheme.value === 'pixel' ? '#00ff66' : '#a78bfa',
-      transform: 'translate(-50%, -50%) scale(1)',
+      transform: 'translate(-50%, -50%) scale(0.14)',
       transition: 'none',
     },
   }
   ripples.value.push(r)
 
-  // Animate outward
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
       const found = ripples.value.find((p) => p.id === id)
       if (found) {
         found.style = {
           ...found.style,
-          width: '60px',
-          height: '60px',
           opacity: 0,
           transform: 'translate(-50%, -50%) scale(1)',
-          transition: 'all 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
+          transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.5s ease-out',
         }
       }
     })
@@ -196,13 +192,26 @@ const animate = () => {
   animFrame = requestAnimationFrame(animate)
 }
 
+const onVisibilityChange = () => {
+  if (document.visibilityState === 'hidden') {
+    if (animFrame) {
+      cancelAnimationFrame(animFrame)
+      animFrame = null
+    }
+  } else if (isPointerFine.value && !animFrame) {
+    animFrame = requestAnimationFrame(animate)
+  }
+}
+
 onMounted(() => {
-  if (window.matchMedia('(pointer: fine)').matches) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!reducedMotion && window.matchMedia('(pointer: fine)').matches) {
     isPointerFine.value = true
     window.addEventListener('mousemove', onMouseMove, { passive: true })
     window.addEventListener('mousedown', onMouseDown)
     window.addEventListener('mouseup', onMouseUp)
     document.documentElement.addEventListener('mouseleave', onMouseLeave)
+    document.addEventListener('visibilitychange', onVisibilityChange)
     animFrame = requestAnimationFrame(animate)
   }
 })
@@ -212,6 +221,7 @@ onUnmounted(() => {
   window.removeEventListener('mousedown', onMouseDown)
   window.removeEventListener('mouseup', onMouseUp)
   document.documentElement.removeEventListener('mouseleave', onMouseLeave)
+  document.removeEventListener('visibilitychange', onVisibilityChange)
   if (animFrame) cancelAnimationFrame(animFrame)
 })
 </script>
@@ -259,6 +269,6 @@ onUnmounted(() => {
   position: fixed;
   border: 2px solid;
   pointer-events: none;
-  will-change: transform, opacity, width, height;
+  will-change: transform, opacity;
 }
 </style>

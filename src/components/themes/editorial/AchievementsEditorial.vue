@@ -1,9 +1,11 @@
 <template>
   <section id="achievements" class="bg-white py-20 px-6 lg:px-16 xl:px-40 relative overflow-hidden">
-    <!-- Top Accent -->
     <img
       src="/images/accents/accent_3.webp"
-      alt="Accent Shape"
+      alt=""
+      aria-hidden="true"
+      width="720"
+      height="240"
       loading="lazy"
       decoding="async"
       class="absolute top-0 right-0 w-24 md:w-40 lg:w-56 xl:w-180 pointer-events-none transform z-0"
@@ -35,6 +37,9 @@
         <article
           v-for="(item, index) in achievements"
           :key="index"
+          tabindex="0"
+          role="button"
+          :aria-label="`${item.title} (${item.year})`"
           v-motion
           :initial="{ opacity: 0, y: 30 }"
           :visible-once="{
@@ -44,6 +49,8 @@
           }"
           class="bg-white border border-slate-200 rounded-xl p-4 sm:p-5 hover:border-slate-400 transition-colors duration-200 flex flex-col justify-between group cursor-pointer text-left h-full"
           @click="openImageModal(item)"
+          @keydown.enter.prevent="openImageModal(item)"
+          @keydown.space.prevent="openImageModal(item)"
         >
           <div>
             <!-- Certificate Thumbnail (Unobstructed, No Floating Badges) -->
@@ -70,9 +77,8 @@
             </p>
           </div>
 
-          <!-- Simple Footer: Year & Direct Document Link -->
           <div class="pt-3.5 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="font-mono text-slate-400">{{ item.year }}</span>
+            <span class="font-mono text-slate-600">{{ item.year }}</span>
 
             <a
               v-if="item.pdfUrl"
@@ -80,10 +86,10 @@
               target="_blank"
               rel="noopener noreferrer"
               @click.stop
-              class="inline-flex items-center gap-1 font-['Poppins'] font-medium text-slate-700 hover:text-violet-600 transition-colors"
+              class="inline-flex items-center gap-1 py-1 font-['Poppins'] font-medium text-slate-700 hover:text-violet-700 transition-colors"
             >
               <span>{{ lang === 'ID' ? 'Lihat Dokumen' : 'View Document' }}</span>
-              <i class="bi bi-arrow-up-right text-[10px]"></i>
+              <i class="bi bi-arrow-up-right text-[10px]" aria-hidden="true"></i>
             </a>
           </div>
         </article>
@@ -95,6 +101,9 @@
       <transition name="fade">
         <div
           v-if="selectedItem"
+          role="dialog"
+          aria-modal="true"
+          :aria-label="selectedItem.title"
           class="fixed inset-0 z-10000 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xs"
           @click="closeImageModal"
         >
@@ -105,10 +114,10 @@
             <button
               type="button"
               @click="closeImageModal"
-              class="absolute -top-11 right-0 text-white/70 hover:text-white text-2xl transition-colors cursor-pointer"
+              class="absolute -top-12 right-0 min-w-11 min-h-11 flex items-center justify-center text-white/80 hover:text-white text-2xl transition-colors"
               :aria-label="lang === 'ID' ? 'Tutup' : 'Close'"
             >
-              <i class="bi bi-x-lg"></i>
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
             </button>
 
             <ProjectImage
@@ -141,7 +150,12 @@
 
     <img
       src="/images/accents/accent_3.webp"
-      alt="Accent Shape"
+      alt=""
+      aria-hidden="true"
+      width="720"
+      height="240"
+      loading="lazy"
+      decoding="async"
       class="absolute bottom-[-0.2rem] lg:bottom-[-0.2rem] py-[0.1rem] left-0 w-24 md:w-40 lg:w-56 xl:w-180 pointer-events-none transform rotate-180 z-0"
     />
   </section>
@@ -193,6 +207,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown)
+  document.body.style.overflow = ''
 })
 
 function getCardImage(item) {

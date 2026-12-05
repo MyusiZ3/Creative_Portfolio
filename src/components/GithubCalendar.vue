@@ -48,6 +48,8 @@
           class="flex overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-hide"
         >
           <div
+            role="tablist"
+            :aria-label="lang === 'ID' ? 'Pilih tahun kontribusi' : 'Select contribution year'"
             :class="
               isPixel
                 ? 'flex gap-2'
@@ -58,8 +60,10 @@
               v-for="year in availableYears"
               :key="year.year"
               type="button"
+              role="tab"
+              :aria-selected="selectedYear === year.year"
               @click="selectYear(year.year)"
-              class="transition-all duration-150 whitespace-nowrap text-xs tracking-wider cursor-pointer"
+              class="transition-all duration-150 whitespace-nowrap text-xs tracking-wider min-h-9"
               :class="[
                 isPixel
                   ? 'font-silkscreen px-3 py-1 font-medium'
@@ -70,7 +74,7 @@
                     : 'border-violet-400 text-white font-bold'
                   : isPixel
                     ? 'bg-[#0d1117] text-[#8b949e] border border-[#30363d] hover:text-[#00ff66] hover:border-[#00ff66]'
-                    : 'border-transparent text-zinc-500 hover:text-zinc-200',
+                    : 'border-transparent text-zinc-400 hover:text-white',
               ]"
             >
               {{ year.year }}
@@ -79,9 +83,10 @@
         </div>
       </div>
 
-      <!-- Loading State -->
       <div
         v-if="loading"
+        role="status"
+        aria-live="polite"
         class="w-full h-36 flex flex-col items-center justify-center gap-2.5 text-xs"
         :class="isPixel ? 'text-[#8b949e] font-silkscreen' : 'text-zinc-400 font-[\'Roboto\']'"
       >
@@ -107,22 +112,20 @@
         <!-- Calendar Scroll Area -->
         <div class="w-full overflow-x-auto scrollbar-hide pb-1">
           <div class="inline-flex items-start gap-2.5 min-w-max">
-            <!-- Day Labels -->
             <div
               class="flex flex-col justify-between pt-5.5 pb-0.5 text-[10px] w-7 shrink-0 h-31.5 select-none text-left font-mono"
-              :class="isPixel ? 'text-[#8b949e] font-silkscreen' : 'text-zinc-500'"
+              :class="isPixel ? 'text-[#8b949e] font-silkscreen' : 'text-zinc-400'"
             >
               <span class="h-3 leading-3">{{ lang === 'ID' ? 'Sen' : 'Mon' }}</span>
               <span class="h-3 leading-3">{{ lang === 'ID' ? 'Rab' : 'Wed' }}</span>
               <span class="h-3 leading-3">{{ lang === 'ID' ? 'Jum' : 'Fri' }}</span>
             </div>
 
-            <!-- The Grid & Week-Aligned Month Labels -->
             <div class="relative">
-              <!-- Month Labels Positioned by Week Column Index (12px cell + 3px gap = 15px/col) -->
+              <!-- Month labels positioned by week column index (12px cell + 3px gap = 15px/col) -->
               <div
                 class="relative h-4 mb-1.5 select-none text-[10px] font-mono"
-                :class="isPixel ? 'text-[#8b949e] font-silkscreen' : 'text-zinc-500'"
+                :class="isPixel ? 'text-[#8b949e] font-silkscreen' : 'text-zinc-400'"
               >
                 <span
                   v-for="m in monthMarkers"
@@ -143,7 +146,6 @@
                   class="w-3 h-3 bg-transparent"
                 ></div>
 
-                <!-- Actual days -->
                 <div
                   v-for="day in currentYearData"
                   :key="day.date"
@@ -154,6 +156,7 @@
                   }"
                   @mouseenter="showTooltip($event, day)"
                   @mouseleave="hideTooltip"
+                  @click="showTooltip($event, day)"
                 ></div>
               </div>
             </div>
@@ -203,11 +206,10 @@
             </a>
           </div>
 
-          <!-- Legend -->
           <div class="flex items-center gap-2 select-none font-mono">
             <span
               class="text-[10px] uppercase tracking-wider"
-              :class="isPixel ? 'text-[#8b949e] font-silkscreen' : 'text-zinc-500'"
+              :class="isPixel ? 'text-[#8b949e] font-silkscreen' : 'text-zinc-400'"
             >
               {{ lang === 'ID' ? 'Sedikit' : 'Less' }}
             </span>
@@ -222,7 +224,7 @@
             </div>
             <span
               class="text-[10px] uppercase tracking-wider"
-              :class="isPixel ? 'text-[#8b949e] font-silkscreen' : 'text-zinc-500'"
+              :class="isPixel ? 'text-[#8b949e] font-silkscreen' : 'text-zinc-400'"
             >
               {{ lang === 'ID' ? 'Banyak' : 'More' }}
             </span>
@@ -230,9 +232,9 @@
         </div>
       </div>
 
-      <!-- Error / Empty State Fallback -->
       <div
         v-else
+        role="alert"
         class="w-full h-36 flex flex-col items-center justify-center gap-2 text-xs"
         :class="isPixel ? 'text-[#8b949e] font-silkscreen' : 'text-zinc-400 font-[\'Roboto\']'"
       >

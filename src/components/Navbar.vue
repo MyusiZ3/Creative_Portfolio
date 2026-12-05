@@ -1,7 +1,6 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
 
-import ThemeToggle from '@/components/ThemeToggle.vue'
 import { useLanguage } from '@/composables/useLanguage'
 import { useTheme } from '@/composables/useTheme'
 
@@ -10,7 +9,7 @@ const navReady = ref(false)
 
 const emit = defineEmits(['navigate', 'toggle-lang', 'show-notification', 'toggle-theme'])
 
-const { lang, toggleLanguage, t } = useLanguage()
+const { lang, t } = useLanguage()
 const { currentTheme } = useTheme()
 
 const toggleMenu = () => {
@@ -33,57 +32,63 @@ const handleMobileNotification = () => {
   emit('show-notification')
 }
 
-const handleToggleTheme = (newTheme) => {
-  emit('toggle-theme', newTheme)
+const handleKeydown = (e) => {
+  if (e.key === 'Escape' && isMenuOpen.value) {
+    isMenuOpen.value = false
+  }
 }
 
 onMounted(() => {
-  // Small delay to trigger the morph entrance
+  window.addEventListener('keydown', handleKeydown)
   requestAnimationFrame(() => {
     navReady.value = true
   })
 })
+
+onUnmounted(() => {
+  window.removeEventListener('keydown', handleKeydown)
+})
 </script>
 
 <template>
-  <!-- Skip to Main Content Link (a11y) -->
   <a
     href="#main-content"
-    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[10000] focus:px-4 focus:py-2.5 focus:font-semibold focus:text-xs focus:rounded-xl focus:shadow-2xl focus:outline-none focus:ring-2 focus:ring-white transition-all"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-10000 focus:px-4 focus:py-2.5 focus:font-semibold focus:text-xs focus:rounded-xl focus:shadow-2xl focus:ring-2 focus:ring-white transition-all"
     :class="
       currentTheme === 'pixel'
         ? 'focus:bg-[#00ff66] focus:text-black focus:font-mono focus:border-2 focus:border-black focus:rounded-none'
         : 'focus:bg-violet-600 focus:text-white'
     "
   >
-    {{ lang === 'ID' ? '✦ Lompati ke Konten Utama' : '✦ Skip to Main Content' }}
+    {{ lang === 'ID' ? 'Lompati ke Konten Utama' : 'Skip to Main Content' }}
   </a>
 
-  <nav
+  <header
     class="navbar-morph sticky top-0 z-50"
     :class="{ 'nav-entered': navReady, 'pixel-theme': currentTheme === 'pixel' }"
   >
-    <!-- Morph background layer -->
-    <div class="navbar-bg"></div>
+    <div class="navbar-bg" aria-hidden="true"></div>
 
-    <!-- Pixel theme bottom border (scanline effect) -->
-    <div v-if="currentTheme === 'pixel'" class="pixel-bottom-border"></div>
+    <div v-if="currentTheme === 'pixel'" class="pixel-bottom-border" aria-hidden="true"></div>
 
-    <!-- Right-side Custom Slant Accent -->
     <div
       class="navbar-accent-shape hidden lg:block overflow-hidden"
       :class="{ 'opacity-0': currentTheme === 'pixel' }"
+      aria-hidden="true"
     >
-      <!-- Background pattern -->
       <img
         src="/images/accents/accent_3.webp"
         alt=""
+        aria-hidden="true"
+        width="420"
+        height="90"
+        decoding="async"
         class="absolute inset-0 w-full h-full object-cover opacity-10 pointer-events-none grayscale blur-[1px]"
       />
     </div>
 
-    <!-- Content layer -->
-    <div
+    <nav
+      aria-label="Primary Navigation"
       class="navbar-content container mx-auto flex justify-between items-center gap-2 px-6 lg:px-12 xl:px-38 py-3 relative z-10"
     >
       <!-- Logo -->
@@ -182,15 +187,16 @@ onMounted(() => {
           -->
 
           <button
+            type="button"
             @click="handleToggleLang"
             :aria-label="
               lang === 'EN' ? 'Switch language to Indonesian' : 'Switch language to English'
             "
-            class="nav-item w-8 h-8 flex items-center justify-center font-bold text-[11px] lg:text-[12px] xl:text-[15px] transition"
+            class="nav-item w-9 h-9 flex items-center justify-center font-bold text-xs xl:text-sm transition"
             :class="
               currentTheme === 'pixel'
                 ? 'bg-[#00ff66] text-black font-mono border-2 border-black shadow-[2px_2px_0px_#000] hover:bg-[#33ff88] rounded-none'
-                : 'bg-violet-500 text-white rounded-xl hover:bg-violet-600 font-[\'Roboto\'] shadow-lg shadow-violet-500/30'
+                : 'bg-violet-600 text-white rounded-xl hover:bg-violet-700 font-[\'Roboto\']'
             "
             style="--delay: 8"
           >
@@ -198,46 +204,44 @@ onMounted(() => {
           </button>
 
           <button
+            type="button"
             @click="$emit('show-notification')"
             aria-label="Open notifications"
-            class="nav-item w-8 h-8 flex items-center justify-center transition relative"
+            class="nav-item w-9 h-9 flex items-center justify-center transition relative"
             :class="
               currentTheme === 'pixel'
                 ? 'bg-[#0a120d] border-2 border-[#00ff66]/50 text-[#00ff66] hover:bg-[#00ff66] hover:text-black rounded-none shadow-[2px_2px_0px_#000]'
-                : 'bg-white/5 border border-white/10 text-gray-300 hover:bg-violet-500 hover:text-white hover:border-violet-500 rounded-xl shadow-lg'
+                : 'bg-white/5 border border-white/15 text-zinc-200 hover:bg-violet-600 hover:text-white hover:border-violet-600 rounded-xl'
             "
             style="--delay: 9"
           >
             <i class="bi bi-bell-fill text-sm" aria-hidden="true"></i>
-            <span class="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-              <span
-                class="animate-ping absolute inline-flex h-full w-full opacity-75"
-                :class="currentTheme === 'pixel' ? 'bg-[#00ff66]' : 'rounded-full bg-red-400'"
-              ></span>
-              <span
-                class="relative inline-flex h-2.5 w-2.5"
-                :class="
-                  currentTheme === 'pixel'
-                    ? 'bg-[#00ff66] border border-black shadow-[1px_1px_0px_#000]'
-                    : 'rounded-full bg-red-500 border border-[#171717]'
-                "
-              ></span>
-            </span>
+            <span
+              class="absolute -top-0.5 -right-0.5 inline-flex h-2.5 w-2.5"
+              :class="
+                currentTheme === 'pixel'
+                  ? 'bg-[#00ff66] border border-black'
+                  : 'rounded-full bg-red-500 border border-[#171717]'
+              "
+              aria-hidden="true"
+            ></span>
           </button>
         </div>
       </div>
 
-      <!-- Mobile Hamburger Button -->
       <button
+        type="button"
         @click="toggleMenu"
-        aria-label="Toggle navigation menu"
-        class="lg:hidden text-white text-3xl transition relative z-50 nav-item"
-        :class="currentTheme === 'pixel' ? 'hover:text-[#00ff66]' : 'hover:text-violet-500'"
+        :aria-expanded="isMenuOpen"
+        aria-controls="mobile-nav-drawer"
+        :aria-label="isMenuOpen ? 'Close navigation menu' : 'Open navigation menu'"
+        class="lg:hidden min-w-11 min-h-11 flex items-center justify-center text-white text-3xl transition relative z-50 nav-item"
+        :class="currentTheme === 'pixel' ? 'hover:text-[#00ff66]' : 'hover:text-violet-400'"
         style="--delay: 1"
       >
-        <i :class="isMenuOpen ? 'bi bi-x' : 'bi bi-list'"></i>
+        <i :class="isMenuOpen ? 'bi bi-x' : 'bi bi-list'" aria-hidden="true"></i>
       </button>
-    </div>
+    </nav>
 
     <!-- Teleport Mobile Drawer & Backdrop to Body to escape parent stacking context -->
     <Teleport to="body">
@@ -251,9 +255,13 @@ onMounted(() => {
         ></div>
       </Transition>
 
-      <!-- Mobile Side Drawer (Slides in from right) -->
       <div
-        class="lg:hidden fixed top-0 right-0 bottom-0 w-[290px] sm:w-[320px] max-w-[85vw] h-full z-[9999] transition-all duration-300 ease-out flex flex-col justify-between p-6 border-l"
+        id="mobile-nav-drawer"
+        role="dialog"
+        aria-modal="true"
+        :inert="!isMenuOpen"
+        aria-label="Mobile Navigation"
+        class="lg:hidden fixed top-0 right-0 bottom-0 w-72.5 sm:w-80 max-w-[85vw] h-full z-9999 transition-all duration-300 ease-out flex flex-col justify-between p-6 border-l"
         :class="[
           isMenuOpen
             ? 'translate-x-0 opacity-100 pointer-events-auto ' +
@@ -263,27 +271,29 @@ onMounted(() => {
             : 'translate-x-full opacity-0 pointer-events-none shadow-none border-transparent',
         ]"
       >
-        <!-- Drawer Header -->
         <div class="flex items-center justify-between pb-5 border-b border-white/10">
           <a
             href="#"
             @click="handleNav('', 'Home', $event)"
             class="flex items-center hover:opacity-90 transition-opacity"
             aria-label="Home"
+            :tabindex="isMenuOpen ? 0 : -1"
           >
-            <img src="/images/logo.webp" alt="Logo" class="w-8 h-8 object-contain" />
+            <img src="/images/logo.webp" alt="Logo" width="32" height="32" class="w-8 h-8 object-contain" />
           </a>
           <button
+            type="button"
             @click="isMenuOpen = false"
             aria-label="Close menu"
-            class="p-2 transition-colors rounded-xl"
+            :tabindex="isMenuOpen ? 0 : -1"
+            class="min-w-11 min-h-11 flex items-center justify-center transition-colors rounded-xl"
             :class="
               currentTheme === 'pixel'
                 ? 'text-[#00ff66] hover:bg-[#00ff66]/20 rounded-none'
-                : 'text-zinc-400 hover:text-white hover:bg-white/10'
+                : 'text-zinc-300 hover:text-white hover:bg-white/10'
             "
           >
-            <i class="bi bi-x-lg text-lg"></i>
+            <i class="bi bi-x-lg text-lg" aria-hidden="true"></i>
           </button>
         </div>
 
@@ -380,48 +390,47 @@ onMounted(() => {
             <ThemeToggle @toggle-theme="handleToggleTheme" />
             -->
             <button
+              type="button"
               @click="handleToggleLang"
               aria-label="Toggle Language"
-              class="w-9 h-9 flex items-center justify-center font-bold text-xs transition"
+              :tabindex="isMenuOpen ? 0 : -1"
+              class="min-w-11 min-h-11 flex items-center justify-center font-bold text-xs transition"
               :class="
                 currentTheme === 'pixel'
                   ? 'bg-[#00ff66] text-black font-mono border-2 border-black shadow-[2px_2px_0px_#000] hover:bg-[#33ff88] rounded-none'
-                  : 'bg-violet-500 text-white rounded-xl hover:bg-violet-600 font-[\'Roboto\'] shadow-lg shadow-violet-500/30'
+                  : 'bg-violet-600 text-white rounded-xl hover:bg-violet-700 font-[\'Roboto\']'
               "
             >
               {{ lang === 'EN' ? 'EN' : 'ID' }}
             </button>
             <button
+              type="button"
               @click="handleMobileNotification"
               aria-label="Notifications"
-              class="w-9 h-9 flex items-center justify-center transition relative pointer-events-auto"
+              :tabindex="isMenuOpen ? 0 : -1"
+              class="min-w-11 min-h-11 flex items-center justify-center transition relative pointer-events-auto"
               :class="
                 currentTheme === 'pixel'
                   ? 'bg-[#0a120d] border-2 border-[#00ff66]/50 text-[#00ff66] hover:bg-[#00ff66] hover:text-black rounded-none shadow-[2px_2px_0px_#000]'
-                  : 'bg-white/5 border border-white/10 text-gray-300 hover:bg-violet-500 hover:text-white hover:border-violet-500 rounded-xl shadow-lg'
+                  : 'bg-white/5 border border-white/15 text-zinc-200 hover:bg-violet-600 hover:text-white hover:border-violet-600 rounded-xl'
               "
             >
-              <i class="bi bi-bell-fill text-sm"></i>
-              <span class="absolute -top-1 -right-1 flex h-2.5 w-2.5">
-                <span
-                  class="animate-ping absolute inline-flex h-full w-full opacity-75"
-                  :class="currentTheme === 'pixel' ? 'bg-[#00ff66]' : 'rounded-full bg-red-400'"
-                ></span>
-                <span
-                  class="relative inline-flex h-2.5 w-2.5"
-                  :class="
-                    currentTheme === 'pixel'
-                      ? 'bg-[#00ff66] border border-black shadow-[1px_1px_0px_#000]'
-                      : 'rounded-full bg-red-500 border border-[#171717]'
-                  "
-                ></span>
-              </span>
+              <i class="bi bi-bell-fill text-sm" aria-hidden="true"></i>
+              <span
+                class="absolute top-1 right-1 inline-flex h-2.5 w-2.5"
+                :class="
+                  currentTheme === 'pixel'
+                    ? 'bg-[#00ff66] border border-black'
+                    : 'rounded-full bg-red-500 border border-[#171717]'
+                "
+                aria-hidden="true"
+              ></span>
             </button>
           </div>
         </div>
       </div>
     </Teleport>
-  </nav>
+  </header>
 </template>
 
 <style scoped>
@@ -561,5 +570,17 @@ onMounted(() => {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-bg,
+  .navbar-accent-shape,
+  .nav-item {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
+    clip-path: none;
+  }
 }
 </style>

@@ -20,6 +20,10 @@
   font-family: 'VT323', monospace;
 }
 
+:root {
+  color-scheme: dark;
+}
+
 html,
 body {
   background-color: #171717;
@@ -31,13 +35,63 @@ body {
 #app {
   background-color: #171717;
   overflow-x: clip;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 
-/* Custom Sleek Minimalist Scrollbar */
+@layer base {
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  section[id],
+  footer[id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  a[href],
+  button,
+  summary,
+  select,
+  label[for],
+  label:has(> input[type='checkbox'], > input[type='radio']),
+  [role='button'],
+  [role='link'],
+  [role='tab'],
+  [role='menuitem'],
+  [role='option'],
+  [role='switch'],
+  input[type='checkbox'],
+  input[type='radio'],
+  input[type='file'],
+  input[type='submit'],
+  input[type='button'],
+  input[type='reset'],
+  input[type='range'],
+  input[type='color'] {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  :is(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid #a78bfa;
+    outline-offset: 2px;
+  }
+}
+
+/* Custom scrollbar adapted to dark theme */
 html {
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.2) #171717;
+  scrollbar-color: rgba(255, 255, 255, 0.24) #171717;
 }
 
 ::-webkit-scrollbar {
@@ -50,7 +104,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.24);
   border-radius: 9999px;
   border: 2px solid #171717;
   background-clip: padding-box;
@@ -58,19 +112,27 @@ html {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.7);
-  border-radius: 9999px;
-  border: 2px solid #171717;
-  background-clip: padding-box;
+  background: rgba(124, 58, 237, 0.75);
 }
 
 ::-webkit-scrollbar-thumb:active {
-  background: rgba(139, 92, 246, 0.95);
-  border-radius: 9999px;
-  border: 2px solid #171717;
-  background-clip: padding-box;
+  background: rgba(124, 58, 237, 0.95);
 }
 
 ::-webkit-scrollbar-corner {
   background: #171717;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

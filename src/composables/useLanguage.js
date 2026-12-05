@@ -1,9 +1,12 @@
-import { ref, computed } from 'vue'
+import { ref } from 'vue'
 
 const currentLang = ref('EN')
 
 export const toggleLanguage = () => {
   currentLang.value = currentLang.value === 'EN' ? 'ID' : 'EN'
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = currentLang.value.toLowerCase()
+  }
 }
 
 export const useLanguage = () => {
@@ -202,7 +205,7 @@ const translations = {
     my_proj_badge: 'PROJECT CONTRIBUTIONS',
     my_proj_title: 'What I Did',
     my_proj_desc:
-      "A showcase of roles I've taken, problems I've solved, and experiences I've crafted across design, development, and creative tech.",
+      "Roles I've held, technical problems I've solved, and products I've built across UI/UX design, full-stack development, and interactive 3D/AR.",
     my_proj_role: 'Role',
     my_proj_team_label: 'Project Team',
     my_proj_tools: 'Tools',
@@ -217,7 +220,6 @@ const translations = {
     ds_title: 'Visual Explorations',
     ds_desc:
       'A curated collection of my creative works, ranging from digital illustration, UI/UX conceptualization, to brand identity.',
-    ds_scroll: 'Scroll',
     ds_scroll: 'Scroll',
     ds_tools: 'Tools',
     ds_date: 'Date',
@@ -242,7 +244,7 @@ const translations = {
     hero_designer: 'Technologist',
     hero_desc:
       'Pengembang full-stack dan IT support yang memadukan perancangan UI/UX, pengembangan aplikasi web dan mobile, sistem interaktif 3D/AR, serta dukungan operasional teknis harian.',
-    hero_contact: 'Get In Touch',
+    hero_contact: 'Hubungi Saya',
     show_more: 'Baca Selengkapnya',
     show_less: 'Tampilkan Sedikit',
     about_title: 'Tentang Saya',
@@ -412,7 +414,7 @@ const translations = {
     my_proj_badge: 'KONTRIBUSI PROYEK',
     my_proj_title: 'What I Did',
     my_proj_desc:
-      'Showcase peran yang saya jalani, masalah yang dipecahkan, dan pengalaman yang saya rancang di bidang desain, dev, dan teknologi kreatif.',
+      'Ringkasan peran yang saya jalani, masalah teknis yang dipecahkan, dan produk yang saya bangun di bidang desain UI/UX, pengembangan full-stack, dan 3D/AR.',
     my_proj_role: 'Peran',
     my_proj_team_label: 'Tim Proyek',
     my_proj_tools: 'Tools',

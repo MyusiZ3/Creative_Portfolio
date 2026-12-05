@@ -68,30 +68,7 @@ const onLoad = () => {
 }
 
 const onError = () => {
-  hasError.value = false
-  setTimeout(() => {
-    // Check if truly failing or just slow
-    if (isLoading.value) {
-      hasError.value = true
-      isLoading.value = false
-    }
-  }, 100)
   hasError.value = true
   isLoading.value = false
 }
 </script>
-
-<style scoped>
-@keyframes shimmer {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(100%);
-  }
-}
-
-.animate-shimmer {
-  animation: shimmer 1.5s infinite linear;
-}
-</style>

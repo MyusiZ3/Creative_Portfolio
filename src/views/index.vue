@@ -6,9 +6,7 @@
     @toggle-theme="handleThemeSwitch"
   />
 
-  <!-- Main Content Landmark -->
-  <main id="main-content" tabindex="-1" class="focus:outline-none">
-    <!-- Editorial Minimalist Theme (Theme 1) -->
+  <main id="main-content" tabindex="-1">
     <template v-if="currentTheme === 'editorial'">
       <HeroEditorial />
       <ExperienceEditorial />
@@ -16,19 +14,19 @@
       <CreativeProcessEditorial />
       <MyProjectsEditorial />
       <AchievementsEditorial />
-      <ContactMeEditorial />
     </template>
 
-    <!-- Pixelated Cyber-Arcade Theme (Theme 2) -->
     <template v-else>
       <HeroPixel />
       <ImpactBentoPixel />
       <ProjectsPixel />
       <SkillsPixel />
       <ExperiencePixel />
-      <ContactPixel />
     </template>
   </main>
+
+  <ContactMeEditorial v-if="currentTheme === 'editorial'" />
+  <ContactPixel v-else />
 
   <FloatingActionButton />
   <CTAPopup />
@@ -88,7 +86,15 @@ const revealLabel = ref('')
 const showNotification = ref(false)
 let pendingTarget = ''
 
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
 const handleThemeSwitch = (nextTheme) => {
+  if (prefersReducedMotion()) {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+    return
+  }
   revealLabel.value = nextTheme === 'pixel' ? 'ARCADE MODE' : 'EDITORIAL MODE'
   revealActive.value = true
 
@@ -99,6 +105,14 @@ const handleThemeSwitch = (nextTheme) => {
 
 const onNavigate = ({ target, label }) => {
   showNotification.value = false
+  if (prefersReducedMotion()) {
+    if (target) {
+      document.getElementById(target)?.scrollIntoView({ behavior: 'auto' })
+    } else {
+      window.scrollTo({ top: 0, behavior: 'auto' })
+    }
+    return
+  }
   revealLabel.value = label
   revealActive.value = true
   pendingTarget = target
@@ -117,6 +131,10 @@ const onNavigate = ({ target, label }) => {
 
 const onToggleLang = () => {
   showNotification.value = false
+  if (prefersReducedMotion()) {
+    toggleLanguage()
+    return
+  }
   revealLabel.value = lang.value === 'EN' ? 'INDONESIA' : 'ENGLISH'
   revealActive.value = true
   pendingTarget = ''

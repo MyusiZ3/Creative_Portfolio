@@ -43,13 +43,16 @@
               {{ isShowMore ? t('hero_desc') : t('hero_desc').slice(0, 85) + '...' }}
             </span>
             <button
+              type="button"
               @click="isShowMore = !isShowMore"
-              class="sm:hidden inline-flex items-center gap-1 ml-1.5 text-xs font-semibold text-violet-400 underline hover:text-violet-300 transition pointer-events-auto"
+              :aria-expanded="isShowMore"
+              class="sm:hidden inline-flex items-center gap-1 ml-1.5 py-2 px-1 text-xs font-semibold text-violet-300 underline hover:text-violet-200 transition pointer-events-auto"
             >
               <span>{{ isShowMore ? t('show_less') : t('show_more') }}</span>
               <i
                 :class="isShowMore ? 'bi bi-chevron-up' : 'bi bi-chevron-down'"
                 class="text-[10px]"
+                aria-hidden="true"
               ></i>
             </button>
           </p>
@@ -64,10 +67,11 @@
             class="mt-6 xl:mt-8"
           >
             <button
+              type="button"
               @click="scrollToContact"
-              class="bg-violet-500 text-white rounded-full hover:bg-violet-600 transition text-lg xl:text-2xl font-medium px-6 py-3 xl:px-8 xl:py-4 pointer-events-auto"
+              class="bg-violet-600 text-white rounded-full hover:bg-violet-700 active:scale-[0.98] transition text-lg xl:text-2xl font-medium px-6 py-3 xl:px-8 xl:py-4 pointer-events-auto"
             >
-              {{ t('hero_contact') }} <i class="bi bi-arrow-right"></i>
+              {{ t('hero_contact') }} <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </button>
           </div>
         </div>
@@ -198,6 +202,10 @@
             src="/images/hero/hire_me.webp"
             alt=""
             aria-hidden="true"
+            width="200"
+            height="200"
+            loading="lazy"
+            decoding="async"
             class="absolute bottom-[1.5%] lg:bottom-[4%] right-[10%] lg:right-[10%] w-[20%] lg:w-[18%] z-20 pointer-events-none"
           />
         </div>
@@ -415,7 +423,16 @@
               }"
               class="flex flex-col items-start w-1/2 lg:w-auto"
             >
-              <img src="/images/accents/ceklis.webp" alt="check" class="w-10 lg:w-12 mb-5" />
+              <img
+                src="/images/accents/ceklis.webp"
+                alt=""
+                aria-hidden="true"
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                class="w-10 lg:w-12 mb-5"
+              />
               <h4 class="text-4xl lg:text-[48px] font-bold font-['Poppins'] text-[#FBDF3A]">03+</h4>
               <p class="text-white text-[14px] lg:text-[16px] font-['Roboto'] font-regular">
                 {{ t('stat_years') }}
@@ -431,7 +448,16 @@
               }"
               class="flex flex-col items-start w-1/2 lg:w-auto"
             >
-              <img src="/images/accents/ceklis.webp" alt="check" class="w-10 lg:w-12 mb-5" />
+              <img
+                src="/images/accents/ceklis.webp"
+                alt=""
+                aria-hidden="true"
+                width="48"
+                height="48"
+                loading="lazy"
+                decoding="async"
+                class="w-10 lg:w-12 mb-5"
+              />
               <h4 class="text-4xl lg:text-[48px] font-bold font-['Poppins'] text-[#FBDF3A]">10+</h4>
               <p class="text-white text-[14px] lg:text-[16px] font-['Roboto'] font-regular">
                 {{ t('stat_projects') }}
@@ -449,7 +475,15 @@
             }"
             class="relative mt-10 lg:mt-22 pb-10 lg:pb-0"
           >
-            <img src="/images/hero/about_me.webp" alt="About Me Graphic" class="w-full lg:w-xl" />
+            <img
+              src="/images/hero/about_me.webp"
+              alt="About Me Graphic"
+              width="576"
+              height="380"
+              loading="lazy"
+              decoding="async"
+              class="w-full lg:w-xl h-auto"
+            />
           </div>
 
           <div
@@ -507,12 +541,17 @@
                     {{ t('lang_en_level') }}
                   </p>
                   <p class="text-white text-sm italic lg:text-[16px] font-['Roboto'] font-light">
-                    ✦ {{ t('lang_en_cert') }}
+                    {{ t('lang_en_cert') }}
                   </p>
                 </div>
                 <img
                   src="/images/accents/accent_1.webp"
-                  alt="Accent"
+                  alt=""
+                  aria-hidden="true"
+                  width="160"
+                  height="160"
+                  loading="lazy"
+                  decoding="async"
                   class="w-24 lg:w-40 absolute lg:relative bottom-[-4rem] right-0 lg:bottom-[0rem] lg:float-end opacity-100 lg:opacity-100 z-10 pointer-events-none"
                 />
               </li>
@@ -532,14 +571,11 @@ import { useLanguage } from '@/composables/useLanguage'
 const { t, lang } = useLanguage()
 const isShowMore = ref(false)
 
-// =========================================================================
-// ⚙️ PENGATURAN MANUAL POSISI & UKURAN GAMBAR HERO (hero_me.webp)
-// Silakan ubah nilai di bawah ini untuk mengatur posisi & ukuran gambar:
-// =========================================================================
+// Manual offset and scale adjustments for the hero portrait (hero_me.webp)
 const heroImgConfig = reactive({
-  scale: 1, // 🔍 Size / Ukuran: 100%
-  x: 26, // ⬅️➡️ Kiri (-px) / Kanan (+px): 26px
-  y: 14, // ⬆️⬇️ Atas (-px) / Bawah (+px): 14px
+  scale: 1,
+  x: 26,
+  y: 14,
 })
 
 const scrollToContact = () => {
@@ -549,18 +585,3 @@ const scrollToContact = () => {
   }
 }
 </script>
-
-<style scoped>
-.hero-hire-spin {
-  animation: slowSpin 12s linear infinite;
-}
-
-@keyframes slowSpin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-</style>
